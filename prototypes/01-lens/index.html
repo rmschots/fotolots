@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fotolots · Fotografie door Charlotte Mangelschots, Brugge</title>
+  <meta name="description" content="Fotografie door Charlotte Mangelschots uit Brugge: huwelijken, familieshoots, feesten en bedrijfsreportages. Ook als cadeaubon.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:title" content="Fotolots · Door de lens van Charlotte">
+  <meta property="og:image" content="../shared/og-image.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0a09'/%3E%3Cg fill='none' stroke='%23f2a65a' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Cpath d='M32 10l9 17M51 21l-19 3M51 43l-13-14M32 54l-9-17M13 43l19-3M13 21l13 14'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js" crossorigin>
+  <link rel="preload" href="../shared/home-background.avif" as="image" type="image/avif">
+  <script type="module" src="main.js"></script>
+</head>
+<body class="is-loading" data-route="home">
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Fotolots, naar de startpagina">
+      <img src="../shared/logo.svg" alt="" width="150" height="75">
+    </a>
+    <nav class="nav" id="nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="#/" data-route="home"><span class="nav-no mono">01</span>Home</a></li>
+        <li><a href="#/diensten" data-route="diensten"><span class="nav-no mono">02</span>Diensten</a></li>
+        <li><a href="#/portfolio" data-route="portfolio"><span class="nav-no mono">03</span>Portfolio</a></li>
+        <li><a href="#/over" data-route="over"><span class="nav-no mono">04</span>Over mij</a></li>
+        <li><a href="#/contact" data-route="contact"><span class="nav-no mono">05</span>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="topbar-tools">
+      <button type="button" class="sound-toggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h3l5-4v14l-5-4H4z"/><path class="wave" d="M16 9.5a3.5 3.5 0 010 5M18.5 7a7 7 0 010 10"/><path class="mute" d="M16 9l5 6M21 9l-5 6"/></svg>
+        <span class="sound-text">Geluid uit</span>
+      </button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav">
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+        <span class="menu-text">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01 Home: the lens -->
+    <section class="view view-home" data-view="home" aria-labelledby="home-title">
+      <div class="home-shade" aria-hidden="true"></div>
+      <div class="af-box" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+        <span class="af-label mono"><b class="af-dot"></b>AF</span>
+      </div>
+      <div class="home-copy">
+        <p class="eyebrow mono"><span class="rec"></span>Fotografie · Brugge</p>
+        <h1 id="home-title" class="home-title" tabindex="-1" data-focus-target>
+          <span class="line">Door de lens</span>
+          <span class="line"><em>van Charlotte</em></span>
+        </h1>
+        <p class="home-lede" data-bind="tagline"></p>
+        <div class="home-cta">
+          <a class="btn btn-primary" href="#/portfolio" data-flyin>
+            <span>Kijk door de lens</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#/diensten"><span>Diensten &amp; prijzen</span></a>
+        </div>
+      </div>
+
+      <p class="hud-readout mono" aria-hidden="true">
+        <span class="hud-af"><b></b>AF-S</span>
+        <span data-hud="dist">∞</span>
+        <span data-hud="f">f/1.4</span>
+        <span data-hud="s">1/2000</span>
+        <span>ISO 100</span>
+      </p>
+
+      <div class="hud-controls">
+        <div class="hud-aperture-wrap">
+          <span class="hud-label mono" id="apt-label">Diafragma</span>
+          <div class="hud-aperture" role="radiogroup" aria-labelledby="apt-label"></div>
+        </div>
+        <div class="hud-focus">
+          <div class="hud-focus-head">
+            <span class="hud-label mono" id="focus-label">Scherpstelling</span>
+            <span class="hud-hint mono">Sleep, scroll of klik om scherp te stellen</span>
+          </div>
+          <div class="focus-scale" role="slider" tabindex="0" aria-labelledby="focus-label"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="oneindig">
+            <div class="focus-track"></div>
+            <span class="focus-index" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <p class="home-legal mono"></p>
+    </section>
+
+    <!-- 02 Diensten -->
+    <section class="view view-text view-diensten" data-view="diensten" aria-labelledby="diensten-title" hidden>
+      <header class="page-head" data-reveal>
+        <p class="eyebrow mono"><span class="rec"></span>02 · Diensten</p>
+        <h2 id="diensten-title" class="page-title" tabindex="-1" data-focus-target>Wat ik voor jullie <em>vastleg</em></h2>
+        <p class="page-lede">Vijf manieren om samen te werken. Altijd met alle foto's in hoge resolutie, afgeleverd in een online galerij.</p>
+      </header>
+      <div class="services"></div>
+      <div data-footer></div>
+    </section>
+
+    <!-- 03 Portfolio: through the viewfinder -->
+    <section class="view view-portfolio" data-view="portfolio" aria-labelledby="portfolio-title" hidden>
+      <h2 id="portfolio-title" class="sr-only" tabindex="-1" data-focus-target>Portfolio</h2>
+      <div class="vf">
+        <div class="vf-stage">
+          <img class="vf-fallback" alt="">
+          <div class="vf-overlay" aria-hidden="true">
+            <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+            <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+            <span class="vf-spot"></span>
+            <div class="af-grid"></div>
+            <span class="vf-top mono"><span>AF-S</span><span>ONE SHOT</span><span class="vf-raw">RAW</span></span>
+          </div>
+          <button type="button" class="vf-hit" aria-label="Bekijk deze foto groot"></button>
+          <button type="button" class="vf-nav prev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="vf-nav next" aria-label="Volgende foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <p class="vf-status sr-only" aria-live="polite"></p>
+        </div>
+
+        <div class="vf-lcd mono" aria-hidden="true">
+          <span class="lcd-lock" data-lcd="lock"></span>
+          <span data-lcd="f">f/2</span>
+          <span data-lcd="s">1/250</span>
+          <span data-lcd="iso">ISO 400</span>
+          <span class="lcd-ev" data-lcd="ev"><i>-2</i><span class="ev-scale"></span><i>+2</i></span>
+          <span class="lcd-count" data-lcd="count">01/08</span>
+        </div>
+
+        <aside class="vf-side" aria-label="Reportages">
+          <p class="eyebrow mono"><span class="rec"></span>03 · Portfolio</p>
+          <div class="vf-filter" role="group" aria-label="Filter op soort reportage"></div>
+          <div class="dial" aria-label="Kies een reportage">
+            <span class="dial-index" aria-hidden="true"></span>
+            <ul class="dial-drum"></ul>
+          </div>
+          <div class="vf-info">
+            <h3 class="vf-shoot-name"></h3>
+            <p class="vf-shoot-meta mono"></p>
+            <p class="vf-keys mono" aria-hidden="true">← → foto · ↑ ↓ reportage · klik = groot</p>
+          </div>
+        </aside>
+
+        <ol class="filmstrip" aria-label="Foto's in deze reportage"></ol>
+      </div>
+    </section>
+
+    <!-- 04 Over mij -->
+    <section class="view view-text view-over" data-view="over" aria-labelledby="over-title" hidden>
+      <div class="about">
+        <figure class="about-photo frame" data-reveal>
+          <img alt="" width="600" height="900" decoding="async" sizes="(max-width: 899px) 92vw, 38vw">
+          <span class="frame-corners" aria-hidden="true"></span>
+          <span class="frame-af" aria-hidden="true"></span>
+          <figcaption class="mono"></figcaption>
+        </figure>
+        <div class="about-body">
+          <p class="eyebrow mono" data-reveal><span class="rec"></span>04 · Over mij</p>
+          <h2 id="over-title" class="page-title about-title" tabindex="-1" data-focus-target data-reveal></h2>
+          <div class="about-text"></div>
+          <a class="btn btn-primary" href="#/contact" data-reveal><span>Contacteer mij</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div data-footer></div>
+    </section>
+
+    <!-- 05 Contact -->
+    <section class="view view-text view-contact" data-view="contact" aria-labelledby="contact-title" hidden>
+      <header class="page-head" data-reveal>
+        <p class="eyebrow mono"><span class="rec"></span>05 · Contact</p>
+        <h2 id="contact-title" class="page-title" tabindex="-1" data-focus-target>Zullen we <em>afspreken?</em></h2>
+        <p class="page-lede contact-intro"></p>
+      </header>
+      <ul class="contact-list"></ul>
+      <div data-footer></div>
+    </section>
+  </main>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Foto groot bekijken" hidden>
+    <div class="lb-stage">
+      <img class="lb-img" alt="">
+    </div>
+    <div class="lb-bar mono">
+      <span class="lb-play" aria-hidden="true">▶</span>
+      <span class="lb-caption"></span>
+      <span class="lb-count"></span>
+    </div>
+    <button type="button" class="lb-prev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lb-next" aria-label="Volgende foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="lb-close" aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <canvas class="iris" aria-hidden="true"></canvas>
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <svg class="loader-aperture" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46"/>
+        <g class="loader-blades">
+          <path d="M50 4 L66 38"/><path d="M85.4 20.4 L71 50"/><path d="M96 50 L62 66"/>
+          <path d="M79.6 85.4 L50 71"/><path d="M50 96 L34 62"/><path d="M14.6 79.6 L29 50"/>
+          <path d="M4 50 L38 34"/><path d="M20.4 14.6 L50 29"/>
+        </g>
+      </svg>
+      <p class="loader-label mono"><span>Scherpstellen</span> <span data-progress>0</span>%</p>
+      <div class="loader-scale" aria-hidden="true"><span>∞</span><span>5</span><span>3</span><span>2</span><span>1.5</span><span>1.2</span><span>1</span><span>.8</span><span>.6</span></div>
+    </div>
+  </div>
+  <noscript><p class="noscript">Deze versie van fotolots.be heeft JavaScript nodig. Bel Charlotte op <a href="tel:+32473592221">0473 59 22 21</a> of mail <a href="mailto:fotolots@gmail.com">fotolots@gmail.com</a>.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fotolots · Fotoalbum</title>
+  <meta name="description" content="Fotografie door Charlotte Mangelschots uit Brugge: huwelijken, familieshoots, feesten en bedrijfsreportages. Ook als cadeaubon.">
+  <meta name="theme-color" content="#e9e2d8">
+  <meta property="og:title" content="Fotolots · Charlotte Mangelschots">
+  <meta property="og:image" content="../shared/og-image.jpg">
+  <link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#reader">Naar de tekstversie</a>
+
+  <!-- Loader -->
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <img src="../shared/logo.svg" alt="Fotolots" class="loader-logo" width="300" height="150">
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p class="loader-text" id="loader-text">Het album wordt ingebonden…</p>
+    </div>
+  </div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Top bar -->
+  <header class="bar" id="bar">
+    <button class="brand" type="button" data-go="cover" aria-label="Fotolots, terug naar de kaft">
+      <img src="../shared/logo.svg" alt="" width="120" height="60">
+    </button>
+    <nav class="chapters" aria-label="Hoofdstukken">
+      <ol>
+        <li><button type="button" data-go="inhoud">Inhoud</button></li>
+        <li><button type="button" data-go="diensten">Diensten</button></li>
+        <li><button type="button" data-go="portfolio">Portfolio</button></li>
+        <li><button type="button" data-go="over-mij">Over mij</button></li>
+        <li><button type="button" data-go="contact">Contact</button></li>
+      </ol>
+    </nav>
+    <button class="reader-toggle" type="button" id="reader-toggle" aria-controls="reader" aria-expanded="false">
+      <span class="rt-icon" aria-hidden="true"></span><span class="rt-label">Tekst</span>
+    </button>
+    <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu-sheet" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="menu-sheet" id="menu-sheet" hidden>
+    <ol>
+      <li><button type="button" data-go="cover">Kaft</button></li>
+      <li><button type="button" data-go="inhoud">Inhoud</button></li>
+      <li><button type="button" data-go="diensten">Diensten</button></li>
+      <li><button type="button" data-go="portfolio">Portfolio</button></li>
+      <li><button type="button" data-go="over-mij">Over mij</button></li>
+      <li><button type="button" data-go="contact">Contact</button></li>
+      <li><button type="button" data-action="reader">Tekstversie</button></li>
+    </ol>
+  </div>
+
+  <!-- Hero (closed book) -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <p class="hero-kicker">Fotografie · Brugge</p>
+    <h1 id="hero-title">Momenten die je<br><em>wil herbeleven.</em></h1>
+    <p class="hero-sub">Huwelijken, familieshoots, feesten en bedrijfsreportages door Charlotte Mangelschots.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-open" id="btn-open">
+        <span>Open het album</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="hero-or">of sleep de kaft open</span>
+    </div>
+  </section>
+
+  <!-- Bottom HUD -->
+  <div class="hud" id="hud">
+    <button type="button" class="nav-btn" id="prev" aria-label="Vorige pagina">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hud-mid">
+      <div class="hud-label" id="hud-label" aria-hidden="true">Inhoud</div>
+      <div class="scrub" id="scrub" role="group" aria-label="Spreads"></div>
+    </div>
+    <button type="button" class="nav-btn" id="next" aria-label="Volgende pagina">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <p class="hint" id="hint" aria-hidden="true"><span class="hint-dot"></span>Sleep een paginahoek om te bladeren · <kbd>←</kbd> <kbd>→</kbd></p>
+
+  <!-- Gift card actions -->
+  <div class="card-actions" id="card-actions" hidden>
+    <a class="btn-pill" id="card-mail" href="mailto:fotolots@gmail.com?subject=Cadeaubon%20Fotolots">Mail mij voor een cadeaubon</a>
+    <button type="button" class="btn-ghost" id="card-flip">Draai om</button>
+    <button type="button" class="btn-ghost" id="card-close">Terugsteken</button>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto" hidden>
+    <img id="lb-img" alt="">
+    <div class="lb-bar">
+      <p class="lb-caption" id="lb-caption"></p>
+      <div class="lb-controls">
+        <button type="button" class="nav-btn light" id="lb-prev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="lb-count" id="lb-count"></span>
+        <button type="button" class="nav-btn light" id="lb-next" aria-label="Volgende foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <button type="button" class="lb-close" id="lb-close" aria-label="Sluiten">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <!-- Accessible text version of the album, synced with the open spread -->
+  <aside class="reader" id="reader" aria-label="Tekstversie van het album" tabindex="-1">
+    <div class="reader-head">
+      <p class="reader-title">Tekstversie</p>
+      <button type="button" class="reader-close" id="reader-close" aria-label="Tekstversie sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="reader-body" id="reader-body">
+      <noscript><p>Deze website toont een interactief fotoalbum en heeft JavaScript nodig. Bel Charlotte op <a href="tel:+32473592221">0473 59 22 21</a> of mail naar <a href="mailto:fotolots@gmail.com">fotolots@gmail.com</a>.</p></noscript>
+    </div>
+  </aside>
+
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

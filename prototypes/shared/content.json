@@ -1,0 +1,660 @@
+{
+  "brand": {
+    "name": "Fotolots",
+    "photographer": "Charlotte Mangelschots",
+    "city": "Brugge",
+    "tagline": "Fotografie door Charlotte Mangelschots uit Brugge: huwelijken, familieshoots, feesten en bedrijfsreportages. Ook als cadeaubon.",
+    "logo": "logo.svg",
+    "heroPhoto": "home-background.avif",
+    "ogPhoto": "og-image.jpg"
+  },
+  "services": [
+    {
+      "name": "Huwelijk",
+      "description": "Jullie dag. Ik ben er graag bij van de eerste koffie tot de laatste dans.",
+      "inclusions": [
+        "Fotoreportage van +10u",
+        "Preview na maximum 2 dagen",
+        "Alle foto's in hoge resolutie",
+        "Afgeleverd in een online galerij",
+        "Stick met beelmateriaal in hoogste kwaliteit",
+        "Eerste 20km vervoerskosten (daarna €0,45/km)"
+      ],
+      "price": "€1200",
+      "photo": {
+        "small": "photos/dienst-huwelijk_small.avif",
+        "large": "photos/dienst-huwelijk_large.avif"
+      }
+    },
+    {
+      "name": "Familie",
+      "description": "Een familiefoto, kerstportret, portretfoto's voor lentefeest, zwangerschapsshoot,... Niet saai, maar gewoon zoals je bent!",
+      "inclusions": [
+        "Shoot van 1 uur",
+        "Alle foto's in hoge resolutie",
+        "Afgeleverd in een online galerij",
+        "Eerste 20km vervoerskosten (daarna €0,45/km)"
+      ],
+      "price": "€150",
+      "photo": {
+        "small": "photos/dienst-familie_small.avif",
+        "large": "photos/dienst-familie_large.avif"
+      }
+    },
+    {
+      "name": "Feest",
+      "description": "Lentefeest, receptie, verjaardag, gender reveal, babyborrel, jubileumfeest,... Ongedwongen, zonder poseren, momenten mooi in beeld.",
+      "inclusions": [
+        "Shoot vanaf 3 uur",
+        "Alle foto's in hoge resolutie",
+        "Afgeleverd in een online galerij",
+        "Eerste 20km vervoerskosten (daarna €0,45/km)"
+      ],
+      "price": "Vanaf €300",
+      "photo": {
+        "small": "photos/dienst-feest_small.avif",
+        "large": "photos/dienst-feest_large.avif"
+      }
+    },
+    {
+      "name": "Passie",
+      "description": "Je bedrijf in beeld brengen? Je hobby een visueel karakter geven?",
+      "inclusions": [
+        "Shoot afhankelijk van wens",
+        "Alle foto's in hoge resolutie",
+        "Afgeleverd in een online-galerij",
+        "Eerste 20km vervoerskosten (daarna €0,45/km)"
+      ],
+      "price": "Vanaf €150",
+      "photo": {
+        "small": "photos/dienst-passie_small.avif",
+        "large": "photos/dienst-passie_large.avif"
+      }
+    },
+    {
+      "name": "Cadeau",
+      "description": "Geef niet enkel een fijne herinnering, maar ook een warme ervaring cadeau.\nMail naar fotolots@gmail.com voor verdere informatie.",
+      "inclusions": [
+        "Feestelijke cadeaubon",
+        "Fotoreportage naar wens",
+        "Bedrag zelf te bepalen"
+      ],
+      "price": null,
+      "photo": {
+        "small": "photos/dienst-cadeau_small.avif",
+        "large": "photos/dienst-cadeau_large.avif"
+      }
+    }
+  ],
+  "about": {
+    "text": "Hallo! Ik ben Charlotte. \n\nOpgegroeid in Turnhout, gefeest in Gent en al 16 jaar gesetteld in Brugge, samen met mijn man Stijn en twee opgroeiende dochters (8 en 10). Mijn Kempisch accent kan ik natuurlijk niet verstoppen, maar daar raak je snel aan gewend!\n\nMijn enthousiaste kant komt helemaal tot zijn recht als lector Maatschappelijk Werk. Ik hou van interieurwissels, middagwandelingen, ochtendgymnastiek en vooral van maandagavonden, wanneer het huis net gepoetst is.\n\nDe liefde voor fotografie begon al lang geleden. Omdat mijn geheugen me vaak in de steek laat, hebben foto's voor mij altijd een bijzondere betekenis. Ze helpen me momenten vast te leggen en keer op keer te herbeleven. Mijn passie groeide, en daarom volgde ik vanaf 2020 cursussen fotografie/beeldbewerking.\n\nIk fotografeer vanuit gevoel en probeer altijd de juiste sfeer en details in beeld te brengen. Technische perfectie is niet mijn doel, maar wel het vastleggen van wat belangrijk is voor jullie. Een snottebel, tranen of een gescheurde broek – het mag en kan er allemaal bij horen. Heel graag, liefst, vanuit een verhaal. Een boswandeling, een zondagochtend, een familiepicknick... \n\nOok momenten van troost en afscheid wil ik bewust vastleggen. Vanuit verbinding en liefde herinneren. Daarom engageer ik me ook graag voor Boven de Wolken.\n\nTot snel? \nCharlotte\n\n\n\nFoto: Verginia Vercnocke",
+    "photoCredit": "Verginia Vercnocke",
+    "photo": {
+      "small": "photos/charlotte_small.avif",
+      "large": "photos/charlotte_large.avif"
+    },
+    "photoAlt": "Charlotte Mangelschots met haar camera"
+  },
+  "portfolio": [
+    {
+      "name": "Huwelijk G&M",
+      "type": "Huwelijk",
+      "totalPhotos": 62,
+      "photos": [
+        {
+          "small": "photos/huwelijk-g-m-1_small.avif",
+          "large": "photos/huwelijk-g-m-1_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-g-m-2_small.avif",
+          "large": "photos/huwelijk-g-m-2_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-g-m-3_small.avif",
+          "large": "photos/huwelijk-g-m-3_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-g-m-4_small.avif",
+          "large": "photos/huwelijk-g-m-4_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-g-m-5_small.avif",
+          "large": "photos/huwelijk-g-m-5_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-g-m-6_small.avif",
+          "large": "photos/huwelijk-g-m-6_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-g-m-7_small.avif",
+          "large": "photos/huwelijk-g-m-7_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-g-m-8_small.avif",
+          "large": "photos/huwelijk-g-m-8_large.avif",
+          "width": 5000,
+          "height": 3327
+        }
+      ]
+    },
+    {
+      "name": "Familie E",
+      "type": "Familie",
+      "totalPhotos": 29,
+      "photos": [
+        {
+          "small": "photos/familie-e-1_small.avif",
+          "large": "photos/familie-e-1_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-e-2_small.avif",
+          "large": "photos/familie-e-2_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/familie-e-3_small.avif",
+          "large": "photos/familie-e-3_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-e-4_small.avif",
+          "large": "photos/familie-e-4_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-e-5_small.avif",
+          "large": "photos/familie-e-5_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-e-6_small.avif",
+          "large": "photos/familie-e-6_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/familie-e-7_small.avif",
+          "large": "photos/familie-e-7_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-e-8_small.avif",
+          "large": "photos/familie-e-8_large.avif",
+          "width": 5000,
+          "height": 3327
+        }
+      ]
+    },
+    {
+      "name": "Borrel M",
+      "type": "Feest",
+      "totalPhotos": 55,
+      "photos": [
+        {
+          "small": "photos/borrel-m-1_small.avif",
+          "large": "photos/borrel-m-1_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/borrel-m-2_small.avif",
+          "large": "photos/borrel-m-2_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/borrel-m-3_small.avif",
+          "large": "photos/borrel-m-3_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/borrel-m-4_small.avif",
+          "large": "photos/borrel-m-4_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/borrel-m-5_small.avif",
+          "large": "photos/borrel-m-5_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/borrel-m-6_small.avif",
+          "large": "photos/borrel-m-6_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/borrel-m-7_small.avif",
+          "large": "photos/borrel-m-7_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/borrel-m-8_small.avif",
+          "large": "photos/borrel-m-8_large.avif",
+          "width": 5000,
+          "height": 3327
+        }
+      ]
+    },
+    {
+      "name": "Huwelijk V&K",
+      "type": "Huwelijk",
+      "totalPhotos": 16,
+      "photos": [
+        {
+          "small": "photos/huwelijk-v-k-1_small.avif",
+          "large": "photos/huwelijk-v-k-1_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-v-k-2_small.avif",
+          "large": "photos/huwelijk-v-k-2_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-v-k-3_small.avif",
+          "large": "photos/huwelijk-v-k-3_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-v-k-4_small.avif",
+          "large": "photos/huwelijk-v-k-4_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-v-k-5_small.avif",
+          "large": "photos/huwelijk-v-k-5_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-v-k-6_small.avif",
+          "large": "photos/huwelijk-v-k-6_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-v-k-7_small.avif",
+          "large": "photos/huwelijk-v-k-7_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-v-k-8_small.avif",
+          "large": "photos/huwelijk-v-k-8_large.avif",
+          "width": 5000,
+          "height": 3327
+        }
+      ]
+    },
+    {
+      "name": "Familie L",
+      "type": "Familie",
+      "totalPhotos": 17,
+      "photos": [
+        {
+          "small": "photos/familie-l-1_small.avif",
+          "large": "photos/familie-l-1_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-l-2_small.avif",
+          "large": "photos/familie-l-2_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-l-3_small.avif",
+          "large": "photos/familie-l-3_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-l-4_small.avif",
+          "large": "photos/familie-l-4_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-l-5_small.avif",
+          "large": "photos/familie-l-5_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-l-6_small.avif",
+          "large": "photos/familie-l-6_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-l-7_small.avif",
+          "large": "photos/familie-l-7_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/familie-l-8_small.avif",
+          "large": "photos/familie-l-8_large.avif",
+          "width": 3327,
+          "height": 5000
+        }
+      ]
+    },
+    {
+      "name": "Huwelijk E&K",
+      "type": "Huwelijk",
+      "totalPhotos": 59,
+      "photos": [
+        {
+          "small": "photos/huwelijk-e-k-1_small.avif",
+          "large": "photos/huwelijk-e-k-1_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-e-k-2_small.avif",
+          "large": "photos/huwelijk-e-k-2_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-e-k-3_small.avif",
+          "large": "photos/huwelijk-e-k-3_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/huwelijk-e-k-4_small.avif",
+          "large": "photos/huwelijk-e-k-4_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-e-k-5_small.avif",
+          "large": "photos/huwelijk-e-k-5_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-e-k-6_small.avif",
+          "large": "photos/huwelijk-e-k-6_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-e-k-7_small.avif",
+          "large": "photos/huwelijk-e-k-7_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/huwelijk-e-k-8_small.avif",
+          "large": "photos/huwelijk-e-k-8_large.avif",
+          "width": 5000,
+          "height": 3327
+        }
+      ]
+    },
+    {
+      "name": "Optreden Touchic",
+      "type": "Passie",
+      "totalPhotos": 20,
+      "photos": [
+        {
+          "small": "photos/optreden-touchic-1_small.avif",
+          "large": "photos/optreden-touchic-1_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/optreden-touchic-2_small.avif",
+          "large": "photos/optreden-touchic-2_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/optreden-touchic-3_small.avif",
+          "large": "photos/optreden-touchic-3_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/optreden-touchic-4_small.avif",
+          "large": "photos/optreden-touchic-4_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/optreden-touchic-5_small.avif",
+          "large": "photos/optreden-touchic-5_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/optreden-touchic-6_small.avif",
+          "large": "photos/optreden-touchic-6_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/optreden-touchic-7_small.avif",
+          "large": "photos/optreden-touchic-7_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/optreden-touchic-8_small.avif",
+          "large": "photos/optreden-touchic-8_large.avif",
+          "width": 5000,
+          "height": 3327
+        }
+      ]
+    },
+    {
+      "name": "Lente N",
+      "type": "Feest",
+      "totalPhotos": 16,
+      "photos": [
+        {
+          "small": "photos/lente-n-1_small.avif",
+          "large": "photos/lente-n-1_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/lente-n-2_small.avif",
+          "large": "photos/lente-n-2_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/lente-n-3_small.avif",
+          "large": "photos/lente-n-3_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/lente-n-4_small.avif",
+          "large": "photos/lente-n-4_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/lente-n-5_small.avif",
+          "large": "photos/lente-n-5_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/lente-n-6_small.avif",
+          "large": "photos/lente-n-6_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/lente-n-7_small.avif",
+          "large": "photos/lente-n-7_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/lente-n-8_small.avif",
+          "large": "photos/lente-n-8_large.avif",
+          "width": 5000,
+          "height": 3327
+        }
+      ]
+    },
+    {
+      "name": "Bakkerij Taktil",
+      "type": "Passie",
+      "totalPhotos": 18,
+      "photos": [
+        {
+          "small": "photos/bakkerij-taktil-1_small.avif",
+          "large": "photos/bakkerij-taktil-1_large.avif",
+          "width": 3296,
+          "height": 3296
+        },
+        {
+          "small": "photos/bakkerij-taktil-2_small.avif",
+          "large": "photos/bakkerij-taktil-2_large.avif",
+          "width": 5522,
+          "height": 3681
+        },
+        {
+          "small": "photos/bakkerij-taktil-3_small.avif",
+          "large": "photos/bakkerij-taktil-3_large.avif",
+          "width": 4024,
+          "height": 6048
+        },
+        {
+          "small": "photos/bakkerij-taktil-4_small.avif",
+          "large": "photos/bakkerij-taktil-4_large.avif",
+          "width": 3783,
+          "height": 5675
+        },
+        {
+          "small": "photos/bakkerij-taktil-5_small.avif",
+          "large": "photos/bakkerij-taktil-5_large.avif",
+          "width": 3518,
+          "height": 3518
+        },
+        {
+          "small": "photos/bakkerij-taktil-6_small.avif",
+          "large": "photos/bakkerij-taktil-6_large.avif",
+          "width": 2881,
+          "height": 4321
+        },
+        {
+          "small": "photos/bakkerij-taktil-7_small.avif",
+          "large": "photos/bakkerij-taktil-7_large.avif",
+          "width": 4377,
+          "height": 2918
+        },
+        {
+          "small": "photos/bakkerij-taktil-8_small.avif",
+          "large": "photos/bakkerij-taktil-8_large.avif",
+          "width": 4024,
+          "height": 6048
+        }
+      ]
+    },
+    {
+      "name": "Reveal J&J",
+      "type": "Feest",
+      "totalPhotos": 22,
+      "photos": [
+        {
+          "small": "photos/reveal-j-j-1_small.avif",
+          "large": "photos/reveal-j-j-1_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/reveal-j-j-2_small.avif",
+          "large": "photos/reveal-j-j-2_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/reveal-j-j-3_small.avif",
+          "large": "photos/reveal-j-j-3_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/reveal-j-j-4_small.avif",
+          "large": "photos/reveal-j-j-4_large.avif",
+          "width": 5000,
+          "height": 3327
+        },
+        {
+          "small": "photos/reveal-j-j-5_small.avif",
+          "large": "photos/reveal-j-j-5_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/reveal-j-j-6_small.avif",
+          "large": "photos/reveal-j-j-6_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/reveal-j-j-7_small.avif",
+          "large": "photos/reveal-j-j-7_large.avif",
+          "width": 3327,
+          "height": 5000
+        },
+        {
+          "small": "photos/reveal-j-j-8_small.avif",
+          "large": "photos/reveal-j-j-8_large.avif",
+          "width": 3327,
+          "height": 5000
+        }
+      ]
+    }
+  ],
+  "contact": {
+    "intro": "Wens je meer informatie? Je kan mij altijd (snel) bereiken via WhatsApp of telefoon.",
+    "phone": "0473 59 22 21",
+    "phoneHref": "tel:+32473592221",
+    "whatsappHref": "https://wa.me/32473592221",
+    "email": "fotolots@gmail.com",
+    "instagram": "fotolots",
+    "instagramHref": "https://www.instagram.com/fotolots/",
+    "vatNumber": "BE 1013.104.028"
+  }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fotolots · Herinneringen — Fotografie door Charlotte Mangelschots, Brugge</title>
+  <meta name="description" content="Fotografie door Charlotte Mangelschots uit Brugge: huwelijken, familieshoots, feesten en bedrijfsreportages. Ook als cadeaubon.">
+  <meta name="theme-color" content="#04060f">
+  <meta property="og:title" content="Fotolots · Herinneringen">
+  <meta property="og:description" content="Momenten vervagen. Foto's blijven. Fotografie door Charlotte Mangelschots uit Brugge.">
+  <meta property="og:image" content="../shared/og-image.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060f'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23f3b670' stroke-width='4'/%3E%3Ccircle cx='46' cy='18' r='3' fill='%23f4ecdd'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="preload" href="../shared/content.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js"
+    }
+  }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__mark" aria-hidden="true"></div>
+    <p class="loader__text">Herinneringen ophalen <span class="loader__pct">0%</span></p>
+    <div class="loader__bar" aria-hidden="true"><span></span></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Fotolots — naar boven"><span class="brand__logo" aria-hidden="true"></span></a>
+    <nav class="nav" id="nav" aria-label="Hoofdmenu">
+      <a href="#diensten"><span class="nav__num">01</span>Diensten</a>
+      <a href="#portfolio"><span class="nav__num">02</span>Portfolio</a>
+      <a href="#over-mij"><span class="nav__num">03</span>Over mij</a>
+      <a href="#contact"><span class="nav__num">04</span>Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="menu-btn__label">Menu</span><span class="menu-btn__icon" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- Hero ---------------------------------------------------------- -->
+    <section id="top" class="hero" data-form="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="eyebrow reveal">Fotolots · Charlotte Mangelschots · Brugge</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line">Momenten vervagen.</span>
+          <span class="line line--em">Foto's blijven.</span>
+        </h1>
+        <p class="hero__lead reveal" data-bind="tagline">Fotografie door Charlotte Mangelschots uit Brugge: huwelijken, familieshoots, feesten en bedrijfsreportages. Ook als cadeaubon.</p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--glow" href="#portfolio"><span>Bekijk de sterrenhemel</span></a>
+          <a class="btn btn--ghost" href="#diensten"><span>Diensten &amp; prijzen</span></a>
+        </div>
+      </div>
+      <p class="hint hero__hint reveal"><span class="hint__dot" aria-hidden="true"></span>Beweeg over de foto: de herinnering vervaagt, en keert terug.</p>
+      <a class="scroll-cue reveal" href="#herinneren"><span>Scroll om te herinneren</span><i aria-hidden="true"></i></a>
+      <img class="fallback-img hero__fallback" src="../shared/home-background.avif" alt="Twee kinderen op een strobaal tussen de maïs, onder een blauwe zomerlucht" width="5000" height="3327">
+    </section>
+
+    <!-- Statement: vergeten -> herinneren ------------------------------ -->
+    <section id="herinneren" class="statement" data-form="dust" aria-label="Waarom ik fotografeer">
+      <div class="statement__sticky">
+        <p class="eyebrow">Waarom ik fotografeer</p>
+        <blockquote class="statement__quote" data-words>Omdat mijn geheugen me vaak in de steek laat, hebben foto's voor mij altijd een bijzondere betekenis.</blockquote>
+        <p class="statement__sig">Ze helpen me momenten vast te leggen en keer op keer te herbeleven.</p>
+        <div class="memory-meter" aria-hidden="true"><span>vergeten</span><i><b></b></i><span>herinnerd</span></div>
+      </div>
+    </section>
+
+    <!-- Diensten -------------------------------------------------------- -->
+    <section id="diensten" class="services" aria-labelledby="diensten-title">
+      <header class="section-head">
+        <p class="eyebrow">01 — Diensten</p>
+        <h2 id="diensten-title">Wat ik voor jullie <em>mag bewaren</em></h2>
+        <p class="section-head__lead">Technische perfectie is niet mijn doel, wel het vastleggen van wat belangrijk is voor jullie.</p>
+      </header>
+      <div class="services__list" data-services></div>
+    </section>
+
+    <!-- Portfolio ------------------------------------------------------- -->
+    <section id="portfolio" class="portfolio" data-form="portfolio" aria-labelledby="portfolio-title">
+      <div class="portfolio__sticky">
+        <div class="portfolio__head">
+          <p class="eyebrow">02 — Portfolio</p>
+          <h2 id="portfolio-title">Een hemel vol <em>herinneringen</em></h2>
+          <p class="portfolio__lead">Elke sterrenwolk is een shoot. Sleep om de hemel te draaien, kies een wolk en zie de foto's uit de sterren verschijnen.</p>
+          <div class="filters" role="group" aria-label="Filter op soort shoot" data-filters></div>
+          <button class="view-toggle" type="button" aria-pressed="false" data-view-toggle>Toon als lijst</button>
+        </div>
+        <div class="labels" data-labels aria-label="Shoots in de sterrenhemel"></div>
+        <div class="portfolio__list" data-list hidden></div>
+        <p class="hint portfolio__hint"><span class="hint__dot" aria-hidden="true"></span>Sleep om te draaien · kies een sterrenwolk</p>
+
+        <div class="shoot" data-shoot-view hidden>
+          <div class="shoot__top">
+            <button class="shoot__back" type="button" data-shoot-back>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              <span>Terug naar de sterrenhemel</span>
+            </button>
+            <div class="shoot__title">
+              <p class="eyebrow" data-shoot-type></p>
+              <h3 data-shoot-name></h3>
+              <p class="shoot__meta" data-shoot-meta></p>
+            </div>
+          </div>
+          <button class="shoot__hit" type="button" data-shoot-hit aria-label="Bekijk deze foto scherp">
+            <span class="shoot__hit-label">Scherp bekijken</span>
+          </button>
+          <img class="shoot__fallback" data-shoot-fallback alt="">
+          <div class="shoot__bar">
+            <button class="icon-btn" type="button" data-shoot-prev aria-label="Vorige foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+            <span class="shoot__count" data-shoot-count>1 / 8</span>
+            <button class="icon-btn" type="button" data-shoot-next aria-label="Volgende foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+            <div class="shoot__thumbs" data-shoot-thumbs></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Over mij -------------------------------------------------------- -->
+    <section id="over-mij" class="about" data-form="about" aria-labelledby="about-title">
+      <div class="about__media">
+        <img class="fallback-img" data-about-img alt="Charlotte Mangelschots met haar camera">
+        <div class="memory-meter about__meter" aria-hidden="true"><span>vergeten</span><i><b></b></i><span>herinnerd</span></div>
+      </div>
+      <div class="about__text">
+        <p class="eyebrow">03 — Over mij</p>
+        <div data-about></div>
+      </div>
+    </section>
+
+    <!-- Contact --------------------------------------------------------- -->
+    <section id="contact" class="contact" data-form="contact" aria-labelledby="contact-title">
+      <div class="contact__inner">
+        <p class="eyebrow">04 — Contact</p>
+        <h2 id="contact-title">Laten we samen <em>herinneringen maken</em></h2>
+        <p class="contact__intro" data-contact-intro>Wens je meer informatie? Je kan mij altijd (snel) bereiken via WhatsApp of telefoon.</p>
+        <ul class="contact__list" data-contact></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year>2026</span> Fotolots — Charlotte Mangelschots, Brugge</p>
+    <p>Ondernemingsnummer <span data-vat>BE 1013.104.028</span></p>
+    <a href="#top" class="footer__top">Terug naar boven ↑</a>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox aria-label="Foto in groot formaat">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" data-lb-img alt="">
+      <figcaption class="lightbox__cap" data-lb-cap></figcaption>
+    </figure>
+    <button class="icon-btn lightbox__close" type="button" data-lb-close aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+    <button class="icon-btn lightbox__prev" type="button" data-lb-prev aria-label="Vorige foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <button class="icon-btn lightbox__next" type="button" data-lb-next aria-label="Volgende foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+  </dialog>
+
+  <noscript><style>.loader{display:none}.fallback-img{display:block!important}</style></noscript>
+</body>
+</html>
