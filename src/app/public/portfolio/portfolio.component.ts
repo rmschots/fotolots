@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, HostListener, inject, signal } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { PortfolioPage } from '../../shared/page';
 import '@appnest/masonry-layout';
@@ -15,6 +15,10 @@ export class PortfolioComponent {
   #pageService: PageService = inject(PageService);
   pageData$ = this.#pageService.readPageData<PortfolioPage>('portfolio');
   columns = signal(this.determineColumnCount());
+
+  constructor() {
+    loadLightgalleryStyles(inject(DOCUMENT));
+  }
 
   generateUrlSmall(category: string, pictureId: string) {
     return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/portfolio%2F${category.toLowerCase()}%2Fresized%2F${pictureId}_150x150.avif?alt=media`;
@@ -61,4 +65,15 @@ export class PortfolioComponent {
       return '/assets/processing.png';
     };
   }
+}
+
+// lightgallery.css is a separate, non-injected style bundle (see angular.json) so it stays out of
+// the global stylesheet that every page loads
+function loadLightgalleryStyles(document: Document) {
+  if (document.getElementById('lightgallery-styles')) return;
+  const link = document.createElement('link');
+  link.id = 'lightgallery-styles';
+  link.rel = 'stylesheet';
+  link.href = 'lightgallery.css';
+  document.head.appendChild(link);
 }
