@@ -9,14 +9,14 @@
                 <h2 class="shoot-title">{{ shoot.title }}</h2>
               }
               <masonry-layout [attr.cols]="columns()" gap="8">
-                @for (picture of shoot.category.pictures; track picture.id) {
+                @for (picture of shoot.category.pictures; track picture.id; let index = $index) {
                   <a class="item" [href]="generateUrlHuge(shoot.category.name, picture.id)">
                     <app-optimized-image
                       [ngStyle]="{'aspect-ratio': picture.width/picture.height}"
                       [src]="generateUrlBig(shoot.category.name, picture.id)"
                       [generateAlternativeUrlFn]="generateAlternativeUrl(shoot.category.name, picture.id)"
                       [placeholderSrc]="generateUrlSmall(shoot.category.name, picture.id)"
-                      [alt]="picture.originalFilename"
+                      [alt]="shoot.category.name + ', foto ' + (index + 1)"
                     ></app-optimized-image>
                   </a>
                 }

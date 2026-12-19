@@ -29,6 +29,17 @@
   padding: 16px; /* Add some padding to the text content */
 }
 
+// the sizes these headings had as an h3 and an h6
+.service-name {
+  font: 400 36px/44px Montserrat, sans-serif;
+  margin: 0 0 18px;
+}
+
+.inclusions-title {
+  font: 400 24px/32px Montserrat, sans-serif;
+  margin: 0 0 12px;
+}
+
 .call-to-action {
   display: flex;
   flex-wrap: wrap;

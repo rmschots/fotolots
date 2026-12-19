@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { SeoService } from './shared/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 })
 export class AppComponent {
   title = 'fotolots';
+
+  constructor() {
+    inject(SeoService).start();
+  }
 }

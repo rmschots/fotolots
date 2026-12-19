@@ -1,7 +1,7 @@
 <div class="image-container">
   <img
     [src]="placeholderSrc()"
-    [alt]="alt()"
+    alt=""
     class="placeholder"
     [class.hidden]="placeholderHidden()"
     (load)="onPlaceHolderLoad()"
@@ -17,7 +17,7 @@
     [ngStyle]="{'object-fit': objectFit()}"
     />
   @if (!placeHolderLoaded()) {
-    <div class="placeholder-placeholder">
+    <div class="placeholder-placeholder" aria-hidden="true">
       <mat-icon>image</mat-icon>
       <p>Loading...</p>
     </div>

@@ -11,7 +11,13 @@ a.is-active {
   top: 0;
   z-index: 900;
   justify-content: center;
-  gap: 64px
+  gap: 64px;
+
+  // the size the links had when their text was wrapped in an h4
+  a.mat-mdc-button {
+    font: 400 22px/28px Montserrat, sans-serif;
+    letter-spacing: 0;
+  }
 }
 
 .mobile-toolbar {
@@ -48,5 +54,6 @@ a.toolbar-logo.on-home {
 
 // keeps the footer at the bottom of the window on short pages
 .content {
+  display: block;
   min-height: calc(100dvh - var(--toolbar-height));
 }

@@ -5,10 +5,10 @@
       <section class="service-category" [id]="anchor(category.name)">
         <div class="card-content" [ngClass]="{'odd': odd}">
           <div class="text-content">
-            <h3>{{ category.name }}</h3>
+            <h2 class="service-name">{{ category.name }}</h2>
             <section>
               <p>{{ category.description }}</p>
-              <h6>Wat is inclusief?</h6>
+              <h3 class="inclusions-title">Wat is inclusief?</h3>
               <mat-list>
                 @for (inclusion of category.inclusions; track inclusion) {
                   <mat-list-item>
