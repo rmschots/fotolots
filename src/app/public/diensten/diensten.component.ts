@@ -6,6 +6,7 @@ import { DienstenPage } from '../../shared/page';
 import {
   dienstAnchor,
   dienstImageFallback,
+  dienstImageSrcset,
   dienstImageUrlBig,
   dienstImageUrlSmall
 } from '../shared/dienst-image';
@@ -31,6 +32,7 @@ export class DienstenComponent {
   generateUrlSmall = dienstImageUrlSmall;
   generateUrlBig = dienstImageUrlBig;
   generateAlternativeUrl = dienstImageFallback;
+  generateSrcset = dienstImageSrcset;
   anchor = dienstAnchor;
 
   #scrollToFragment() {

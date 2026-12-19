@@ -9,6 +9,8 @@
     />
   <img
     [attr.data-src]="src()"
+    [attr.data-srcset]="srcset() || null"
+    [attr.data-sizes]="sizes() || null"
     [alt]="alt()"
     class="lazy"
     [class.loaded]="loaded()"

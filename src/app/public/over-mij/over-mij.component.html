@@ -6,6 +6,8 @@
       <div class="image-container">
         <app-optimized-image
           [src]="generateUrlBig(pageData.imageId)"
+          [srcset]="generateSrcset(pageData.imageId)"
+          sizes="(min-width: 1024px) 400px, 300px"
           [generateAlternativeUrlFn]="generateAlternativeUrl(pageData.imageId)"
           [placeholderSrc]="generateUrlSmall(pageData.imageId)"
           alt="Charlotte Mangelschots met haar camera"

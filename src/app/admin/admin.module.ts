@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { inject, NgModule } from '@angular/core';
 
 import { AdminRoutingModule } from './admin-routing.module';
 import { AdminComponent } from './admin.component';
@@ -15,7 +15,7 @@ import { AdminPortfolioComponent } from './admin-portfolio/admin-portfolio.compo
 import { AdminDienstenComponent } from './admin-diensten/admin-diensten.component';
 import { AdminContactComponent } from './admin-contact/admin-contact.component';
 import { AdminPageService } from './services/admin-page.service';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { UploadDialogComponent } from './utils/upload-dialog/upload-dialog.component';
 import { MatListModule } from '@angular/material/list';
@@ -65,4 +65,8 @@ import { getStorage, provideStorage } from '@angular/fire/storage';
   ]
 })
 export class AdminModule {
+  constructor() {
+    // index.html loads the Material Symbols font with only the icons the site uses
+    inject(MatIconRegistry).setDefaultFontSetClass('material-symbols-outlined', 'mat-ligature-font');
+  }
 }

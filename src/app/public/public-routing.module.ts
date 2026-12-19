@@ -6,6 +6,7 @@ import { PortfolioComponent } from './portfolio/portfolio.component';
 import { DienstenComponent } from './diensten/diensten.component';
 import { ContactComponent } from './contact/contact.component';
 import { OverMijComponent } from './over-mij/over-mij.component';
+import { NotFoundComponent } from './not-found/not-found.component';
 
 const routes: Routes = [{
   path: '',
@@ -40,6 +41,14 @@ const routes: Routes = [{
       title: 'Contact - Fotolots',
       component: ContactComponent,
       data: {description: 'Contacteer Fotolots via telefoon, WhatsApp, e-mail of Instagram.'}
+    },
+    {
+      // the server answers every path with index.html, so unknown URLs end up here; noindex keeps them out of
+      // search results since the status code is still 200
+      path: '**',
+      title: 'Pagina niet gevonden - Fotolots',
+      component: NotFoundComponent,
+      data: {noindex: true}
     }
   ]
 }];

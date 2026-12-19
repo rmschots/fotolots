@@ -12,6 +12,11 @@ export function dienstImageUrlBig(imageId: string) {
   return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/diensten%2Fresized%2F${imageId}_1920x1920.avif?alt=media`;
 }
 
+// the dimensions of these photos aren't stored, so the widths are those of the boxes the sizes are made to fit in
+export function dienstImageSrcset(imageId: string) {
+  return `${dienstImageUrlMedium(imageId)} 600w, ${dienstImageUrlBig(imageId)} 1920w`;
+}
+
 // the next smaller size to try when a size fails to load
 export function dienstImageFallback(imageId: string): (currentUrl: string) => string {
   return (currentUrl: string) => {

@@ -10,10 +10,13 @@
               }
               <masonry-layout [attr.cols]="columns()" gap="8">
                 @for (picture of shoot.category.pictures; track picture.id; let index = $index) {
-                  <a class="item" [href]="generateUrlHuge(shoot.category.name, picture.id)">
+                  <a class="item" [href]="generateUrlHuge(shoot.category.name, picture.id)"
+                     [attr.data-srcset]="lightboxSrcset(shoot.category.name, picture)" data-sizes="100vw">
                     <app-optimized-image
                       [ngStyle]="{'aspect-ratio': picture.width/picture.height}"
                       [src]="generateUrlBig(shoot.category.name, picture.id)"
+                      [srcset]="gridSrcset(shoot.category.name, picture)"
+                      [sizes]="gridSizes()"
                       [generateAlternativeUrlFn]="generateAlternativeUrl(shoot.category.name, picture.id)"
                       [placeholderSrc]="generateUrlSmall(shoot.category.name, picture.id)"
                       [alt]="shoot.category.name + ', foto ' + (index + 1)"

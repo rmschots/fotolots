@@ -12,6 +12,9 @@ export class OptimizedImageComponent {
   src = input.required<string>();
   alt = input.required<string>();
   placeholderSrc = input.required<string>();
+  // optional: lets the browser pick a smaller size where it is sharp enough
+  srcset = input('');
+  sizes = input('');
   objectFit = input<'cover' | 'contain'>('contain');
   loaded = signal(false);
   placeHolderLoaded = signal(false);
@@ -27,6 +30,10 @@ export class OptimizedImageComponent {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const img = entry.target as HTMLImageElement;
+          if (img.dataset['srcset']) {
+            img.sizes = img.dataset['sizes'] ?? '';
+            img.srcset = img.dataset['srcset'];
+          }
           img.src = img.dataset['src'] ?? '';
           observer.unobserve(img);
           this.#cdr.detectChanges();
@@ -50,8 +57,12 @@ export class OptimizedImageComponent {
   }
 
   onImageError(event: ErrorEvent) {
-    // console.log('error', event);
-    (event.target as HTMLImageElement).src = this.generateAlternativeUrlFn()((event.target as HTMLImageElement).src);
-    // console.log('image error', (event.target as HTMLImageElement).src)
+    // a size that isn't there yet (the resize extension is still busy after an upload): drop the srcset and try the
+    // next smaller size of the one that failed
+    const img = event.target as HTMLImageElement;
+    const failedUrl = img.currentSrc || img.src;
+    img.removeAttribute('srcset');
+    img.removeAttribute('sizes');
+    img.src = this.generateAlternativeUrlFn()(failedUrl);
   }
 }

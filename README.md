@@ -78,3 +78,5 @@ Some updates are left out on purpose and need to be done by hand:
 - **Caching:** `firebase.json` serves every page with `Cache-Control: no-cache`, so a deploy shows up on the next visit
   and a cached `index.html` never points at chunks the deploy removed. The JS and CSS files with a hash in their name
   are cached for a year.
+- **Icons:** `index.html` loads the Material Symbols font with only the icons the site uses. A new `<mat-icon>` shows
+  its name as text until that name is added to the `icon_names` list there (in alphabetical order).

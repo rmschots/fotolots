@@ -25,6 +25,11 @@ export class OverMijComponent {
     return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/overMij%2Fresized%2F${imageId}_1920x1920.avif?alt=media`;
   }
 
+  // the photo's dimensions aren't stored, so the widths are those of the boxes the sizes are made to fit in
+  generateSrcset(imageId: string) {
+    return `${this.generateUrlMedium(imageId)} 600w, ${this.generateUrlBig(imageId)} 1920w`;
+  }
+
   generateAlternativeUrl(imageId: string): (currentUrl: string) => string {
     return (currentUrl: string) => {
       if (currentUrl === this.generateUrlBig(imageId)) {
