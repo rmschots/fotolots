@@ -1,0 +1,61 @@
+{
+  "name": "projects/fotolots/databases/(default)/documents/pages/home",
+  "fields": {
+    "diensten": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "imageId": {
+                  "stringValue": "b8189dd1-b647-450c-ba56-aab249c683fe"
+                },
+                "category": {
+                  "stringValue": "Huwelijk"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "category": {
+                  "stringValue": "Familie"
+                },
+                "imageId": {
+                  "stringValue": "5471aa14-bea6-4602-9e8b-1d783c031d3f"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "category": {
+                  "stringValue": "Feest"
+                },
+                "imageId": {
+                  "stringValue": "c23e1f38-b5e7-46e5-ae03-37bf3fd0d570"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "imageId": {
+                  "stringValue": "aef2457a-2b02-4451-ac6f-43ee5251f0ff"
+                },
+                "category": {
+                  "stringValue": "Passie"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "createTime": "2024-09-10T12:48:52.944061Z",
+  "updateTime": "2025-03-25T10:36:51.220413Z"
+}

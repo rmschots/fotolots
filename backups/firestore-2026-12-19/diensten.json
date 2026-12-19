@@ -1,0 +1,193 @@
+{
+  "name": "projects/fotolots/databases/(default)/documents/pages/diensten",
+  "fields": {
+    "diensten": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "inclusions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "Fotoreportage van +10u"
+                      },
+                      {
+                        "stringValue": "Preview na maximum 2 dagen"
+                      },
+                      {
+                        "stringValue": "Alle foto's in hoge resolutie"
+                      },
+                      {
+                        "stringValue": "Afgeleverd in een online galerij"
+                      },
+                      {
+                        "stringValue": "Stick met beelmateriaal in hoogste kwaliteit"
+                      },
+                      {
+                        "stringValue": "Eerste 20km vervoerskosten (daarna €0,45/km)"
+                      },
+                      {
+                        "stringValue": "+ €1200"
+                      }
+                    ]
+                  }
+                },
+                "imageId": {
+                  "stringValue": "d40ce302-2dfe-4041-b0fe-c7f101acd1e6"
+                },
+                "description": {
+                  "stringValue": "Jullie dag. Ik ben er graag bij van de eerste koffie tot de laatste dans."
+                },
+                "name": {
+                  "stringValue": "HUWELIJK"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "name": {
+                  "stringValue": "FAMILIE"
+                },
+                "description": {
+                  "stringValue": "Een familiefoto, kerstportret, portretfoto's voor lentefeest, zwangerschapsshoot,... Niet saai, maar gewoon zoals je bent!"
+                },
+                "inclusions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "Shoot van 1 uur"
+                      },
+                      {
+                        "stringValue": "Alle foto's in hoge resolutie "
+                      },
+                      {
+                        "stringValue": "Afgeleverd in een online galerij"
+                      },
+                      {
+                        "stringValue": "Eerste 20km vervoerskosten (daarna €0,45/km)"
+                      },
+                      {
+                        "stringValue": "€150 "
+                      }
+                    ]
+                  }
+                },
+                "imageId": {
+                  "stringValue": "3ae1a590-0a9a-4c0d-9804-3e2b96e46f3f"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "description": {
+                  "stringValue": "Lentefeest, receptie, verjaardag, gender reveal, babyborrel, jubileumfeest,... Ongedwongen, zonder poseren, momenten mooi in beeld."
+                },
+                "inclusions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "Shoot vanaf 3 uur"
+                      },
+                      {
+                        "stringValue": "Alle foto's in hoge resolutie"
+                      },
+                      {
+                        "stringValue": "Afgeleverd in een online galerij"
+                      },
+                      {
+                        "stringValue": "Eerste 20km vervoerskosten (daarna €0,45/km)"
+                      },
+                      {
+                        "stringValue": "Vanaf €300"
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "FEEST"
+                },
+                "imageId": {
+                  "stringValue": "e010277e-791f-421a-9784-851c9f2cd285"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "description": {
+                  "stringValue": "Je bedrijf in beeld brengen? Je hobby een visueel karakter geven? "
+                },
+                "inclusions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "Shoot afhankelijk van wens"
+                      },
+                      {
+                        "stringValue": "Alle foto's in hoge resolutie"
+                      },
+                      {
+                        "stringValue": "Afgeleverd in een online-galerij"
+                      },
+                      {
+                        "stringValue": "Eerste 20km vervoerskosten (daarna €0,45/km)"
+                      },
+                      {
+                        "stringValue": "Vanaf €150 "
+                      }
+                    ]
+                  }
+                },
+                "imageId": {
+                  "stringValue": "52fee611-7091-4deb-a8b8-e776fb18349b"
+                },
+                "name": {
+                  "stringValue": "PASSIE"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "name": {
+                  "stringValue": "CADEAU"
+                },
+                "inclusions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "Feestelijke cadeaubon"
+                      },
+                      {
+                        "stringValue": "Fotoreportage naar wens"
+                      },
+                      {
+                        "stringValue": "Bedrag zelf te bepalen"
+                      }
+                    ]
+                  }
+                },
+                "imageId": {
+                  "stringValue": "7dc0a452-ce5a-4bd5-8a98-031e794d94ad"
+                },
+                "description": {
+                  "stringValue": "Geef niet enkel een fijne herinnering, maar ook een warme ervaring cadeau.\nMail naar fotolots@gmail.com voor verdere informatie."
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "createTime": "2024-09-10T12:53:07.863918Z",
+  "updateTime": "2026-07-01T11:06:39.615088Z"
+}

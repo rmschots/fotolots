@@ -75,11 +75,12 @@ type PortfolioTab = {
   shoots: { category: PortfolioPageCategory, title: string }[];
 };
 
-// One tab per type, in the order the types first appear; a category without a type gets a tab of its own
+// One tab per type, in the order the types first appear; a category without a type gets a tab of its own.
+// Categories without pictures are left out.
 function groupCategoriesByType(categories: PortfolioPageCategory[]): PortfolioTab[] {
   const tabs: PortfolioTab[] = [];
   const tabsByType = new Map<string, PortfolioTab>();
-  for (const category of categories) {
+  for (const category of categories.filter(category => category.pictures.length > 0)) {
     const type = category.type?.trim();
     if (!type) {
       tabs.push({label: category.name, shoots: [{category, title: category.name}]});
