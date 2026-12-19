@@ -25,6 +25,8 @@ import { AddCategoryDialogComponent } from './admin-portfolio/add-category-dialo
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { AdminMaintenanceComponent } from './admin-maintenance/admin-maintenance.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { getAuth, provideAuth } from '@angular/fire/auth';
+import { getStorage, provideStorage } from '@angular/fire/storage';
 
 
 @NgModule({
@@ -57,7 +59,12 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatProgressSpinnerModule,
     DragDropModule
   ],
-  providers: [AdminPageService]
+  providers: [
+    AdminPageService,
+    // Only the admin pages need Auth and Storage, so keep them out of the initial bundle
+    provideAuth(() => getAuth()),
+    provideStorage(() => getStorage())
+  ]
 })
 export class AdminModule {
 }

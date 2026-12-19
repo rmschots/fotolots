@@ -1,27 +1,18 @@
 import { inject, Injectable } from '@angular/core';
-import { doc, docSnapshots, DocumentSnapshot, Firestore, UpdateData, updateDoc } from '@angular/fire/firestore';
-import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
-import { isEqual } from 'lodash-es';
+import { Firestore, UpdateData, updateDoc } from 'firebase/firestore';
+import { Observable } from 'rxjs';
+import { FIRESTORE, pageDocument, readPageData } from '../../shared/firestore';
 
 @Injectable()
 export class AdminPageService {
-  readonly #firestore: Firestore = inject(Firestore);
+  readonly #firestore: Firestore = inject(FIRESTORE);
 
   readPageData<T extends { [x: string]: any; }>(pageName: string): Observable<T> {
-    const document: any = doc(this.#firestore, 'pages', pageName);
-    return docSnapshots<T>(document)
-      .pipe(
-        map((value: DocumentSnapshot<T>) => value.data()),
-        filter(value => !!value),
-        distinctUntilChanged((previous, current) => {
-          return isEqual(previous, current);
-        })
-      );
+    return readPageData<T>(this.#firestore, pageName);
   }
 
   updatePageData(pageName: string, data: UpdateData<unknown>) {
-    const document = doc(this.#firestore, 'pages', pageName);
-    updateDoc(document, data).then(() => {
+    updateDoc(pageDocument(this.#firestore, pageName), data).then(() => {
       console.log('successfully updated');
     })
   }

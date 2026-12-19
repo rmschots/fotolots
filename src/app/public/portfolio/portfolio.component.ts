@@ -1,11 +1,8 @@
 import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { PortfolioPage } from '../../shared/page';
-import { register } from 'swiper/element/bundle';
 import '@appnest/masonry-layout';
 import { LightGallerySettings } from 'lightgallery/lg-settings';
-
-register();
 
 @Component({
   selector: 'app-portfolio',
