@@ -75,3 +75,6 @@ Some updates are left out on purpose and need to be done by hand:
   `@angular/fire/firestore`, whose import would pull the Auth SDK into every page.
 - **lightgallery styles:** they're built as a separate `lightgallery.css` (see `angular.json`) that the portfolio page
   loads when it opens, instead of being part of the global stylesheet.
+- **Caching:** `firebase.json` serves every page with `Cache-Control: no-cache`, so a deploy shows up on the next visit
+  and a cached `index.html` never points at chunks the deploy removed. The JS and CSS files with a hash in their name
+  are cached for a year.
