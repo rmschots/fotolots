@@ -1,12 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  HostListener,
-  OnInit,
-  signal,
-  WritableSignal
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+type NavLink = { path: string, label: string, exact: boolean };
 
 @Component({
   selector: 'app-public',
@@ -15,16 +9,13 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
-export class PublicComponent implements OnInit {
-  screenWidth: WritableSignal<number> = signal(window.innerWidth);
-  isMobile = computed(() => this.screenWidth() < 1024);
-
-  ngOnInit() {
-    this.screenWidth.set(window.innerWidth);
-  }
-
-  @HostListener('window:resize')
-  onWindowResize() {
-    this.screenWidth.set(window.innerWidth);
-  }
+export class PublicComponent {
+  // shown in the toolbar on wide screens and in the menu on narrow ones; the switch is in the stylesheet
+  links: NavLink[] = [
+    {path: '/', label: 'Home', exact: true},
+    {path: '/portfolio', label: 'Portfolio', exact: false},
+    {path: '/diensten', label: 'Diensten', exact: false},
+    {path: '/over-mij', label: 'Over mij', exact: false},
+    {path: '/contact', label: 'Contact', exact: false}
+  ];
 }

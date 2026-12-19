@@ -6,12 +6,17 @@ a.is-active {
   background-color: rgb(230, 236, 248);
 }
 
-.desktop-toolbar {
+.toolbar {
   position: sticky;
   top: 0;
   z-index: 900;
   justify-content: center;
-  gap: 64px;
+  // 64px on wide screens, narrower as the screen gets smaller so all links fit down to the breakpoint
+  gap: clamp(16px, 8vw - 48px, 64px);
+}
+
+.nav-links {
+  display: contents;
 
   // the size the links had when their text was wrapped in an h4
   a.mat-mdc-button {
@@ -20,27 +25,9 @@ a.is-active {
   }
 }
 
-.mobile-toolbar {
-  display: flex;
-  justify-content: center;
-  position: relative;
-  z-index: 900;
-  .mobile-toolbar-left {
-    flex-grow: 1;
-    display: flex;
-  }
-  .mobile-toolbar-right {
-    flex-grow: 1;
-    display: flex;
-  }
-}
-
-mat-drawer-container {
-  height: 100dvh;
-}
-
-.root-mobile-container{
-  background-color: white;
+.menu-button,
+.menu-button-balance {
+  display: none;
 }
 
 .toolbar-logo {
@@ -52,8 +39,30 @@ a.toolbar-logo.on-home {
   visibility: hidden;
 }
 
-// keeps the footer at the bottom of the window on short pages
+// below this width the links don't fit next to each other, so they move into the menu
+@media (max-width: 959.98px) {
+  .toolbar {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .menu-button-balance {
+    display: block;
+    width: 48px;
+  }
+}
+
+// keeps the footer at the bottom of the window on short pages; svh doesn't change while the iOS address bar
+// collapses, so the page doesn't jump while scrolling
 .content {
   display: block;
-  min-height: calc(100dvh - var(--toolbar-height));
+  min-height: calc(100svh - var(--toolbar-height));
 }

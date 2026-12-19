@@ -7,7 +7,8 @@
 .hero {
   position: relative;
   width: 100%;
-  height: calc(100dvh - var(--toolbar-height));
+  // svh rather than dvh: the hero keeps its height while the iOS address bar collapses
+  height: calc(100svh - var(--toolbar-height));
   min-height: 360px;
   overflow: hidden;
 }

@@ -47,9 +47,7 @@ export class PortfolioComponent {
 
   @HostListener('window:resize')
   onResize() {
-    let value = this.determineColumnCount();
-    console.log(value)
-    this.columns.set(value);
+    this.columns.set(this.determineColumnCount());
   }
 
   private determineColumnCount(): number {

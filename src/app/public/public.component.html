@@ -1,47 +1,28 @@
-@if (isMobile()) {
-  <mat-drawer-container class="root-mobile-container">
-    <mat-drawer #drawer mode="over">
-      <mat-nav-list aria-label="Hoofdmenu">
-        <a mat-list-item routerLink="/" routerLinkActive [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page" (click)="drawer.close()">Home</a>
-        <a mat-list-item routerLink="/portfolio" routerLinkActive ariaCurrentWhenActive="page" (click)="drawer.close()">Portfolio</a>
-        <a mat-list-item routerLink="/diensten" routerLinkActive ariaCurrentWhenActive="page" (click)="drawer.close()">Diensten</a>
-        <a mat-list-item routerLink="/over-mij" routerLinkActive ariaCurrentWhenActive="page" (click)="drawer.close()">Over mij</a>
-        <a mat-list-item routerLink="/contact" routerLinkActive ariaCurrentWhenActive="page" (click)="drawer.close()">Contact</a>
-      </mat-nav-list>
-    </mat-drawer>
-    <mat-drawer-content>
-      <mat-toolbar class="mobile-toolbar">
-        <div class="mobile-toolbar-left">
-          <button mat-icon-button aria-label="Menu openen" (click)="drawer.open()">
-            <mat-icon>menu</mat-icon>
-          </button>
-        </div>
-        <a class="toolbar-logo" routerLink="/" routerLinkActive="on-home" [routerLinkActiveOptions]="{exact: true}">
-          <img class="toolbar-logo" src="/assets/fotolots-logo-1.svg" alt="Fotolots, naar de homepagina">
-        </a>
-        <div class="mobile-toolbar-right"></div>
-      </mat-toolbar>
-      <main class="content">
-        <router-outlet></router-outlet>
-      </main>
-      <app-footer></app-footer>
-    </mat-drawer-content>
-  </mat-drawer-container>
-} @else {
-  <mat-toolbar class="desktop-toolbar" role="navigation" aria-label="Hoofdmenu">
-    <a class="toolbar-logo" routerLink="/" routerLinkActive="on-home" [routerLinkActiveOptions]="{exact: true}">
-      <img class="toolbar-logo" src="/assets/fotolots-logo-1.svg" alt="Fotolots, naar de homepagina">
-    </a>
+<mat-toolbar class="toolbar" role="navigation" aria-label="Hoofdmenu">
+  <button mat-icon-button class="menu-button" aria-label="Menu openen" [matMenuTriggerFor]="menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <a class="toolbar-logo" routerLink="/" routerLinkActive="on-home" [routerLinkActiveOptions]="{exact: true}">
+    <img class="toolbar-logo" src="/assets/fotolots-logo-1.svg" alt="Fotolots, naar de homepagina">
+  </a>
+  <div class="nav-links">
+    @for (link of links; track link.path) {
+      <a mat-button [routerLink]="link.path" routerLinkActive="is-active"
+         [routerLinkActiveOptions]="{exact: link.exact}" ariaCurrentWhenActive="page">{{ link.label }}</a>
+    }
+  </div>
+  <!-- as wide as the menu button, so the logo stays centered on narrow screens -->
+  <span class="menu-button-balance"></span>
+</mat-toolbar>
 
-    <a mat-button routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}"
-       ariaCurrentWhenActive="page">Home</a>
-    <a mat-button routerLink="/portfolio" routerLinkActive="is-active" ariaCurrentWhenActive="page">Portfolio</a>
-    <a mat-button routerLink="/diensten" routerLinkActive="is-active" ariaCurrentWhenActive="page">Diensten</a>
-    <a mat-button routerLink="/over-mij" routerLinkActive="is-active" ariaCurrentWhenActive="page">Over mij</a>
-    <a mat-button routerLink="/contact" routerLinkActive="is-active" ariaCurrentWhenActive="page">Contact</a>
-  </mat-toolbar>
-  <main class="content">
-    <router-outlet></router-outlet>
-  </main>
-  <app-footer></app-footer>
-}
+<mat-menu #menu="matMenu">
+  @for (link of links; track link.path) {
+    <a mat-menu-item [routerLink]="link.path" routerLinkActive="is-active"
+       [routerLinkActiveOptions]="{exact: link.exact}" ariaCurrentWhenActive="page">{{ link.label }}</a>
+  }
+</mat-menu>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
+<app-footer></app-footer>

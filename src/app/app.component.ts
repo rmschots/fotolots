@@ -1,5 +1,6 @@
 import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { SeoService } from './shared/seo.service';
+import { ScrollRestorationService } from './shared/scroll-restoration.service';
 
 @Component({
   selector: 'app-root',
@@ -13,5 +14,6 @@ export class AppComponent {
 
   constructor() {
     inject(SeoService).start();
+    inject(ScrollRestorationService).start();
   }
 }

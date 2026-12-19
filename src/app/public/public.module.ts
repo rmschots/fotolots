@@ -5,7 +5,7 @@ import { PublicComponent } from './public.component';
 import { SharedModule } from '../shared/shared.module';
 import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ContactComponent } from './contact/contact.component';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatMenuModule } from '@angular/material/menu';
 import { HomeComponent } from './home/home.component';
 import { MatListModule } from '@angular/material/list';
 import { DienstenComponent } from './diensten/diensten.component';
@@ -35,7 +35,7 @@ import { FooterComponent } from './shared/footer/footer.component';
   imports: [
     SharedModule,
     PublicRoutingModule,
-    MatSidenavModule,
+    MatMenuModule,
     MatListModule,
     MatToolbarModule,
     MatIconModule,
