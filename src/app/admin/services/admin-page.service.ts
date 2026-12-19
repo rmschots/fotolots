@@ -11,9 +11,8 @@ export class AdminPageService {
     return readPageData<T>(this.#firestore, pageName);
   }
 
-  updatePageData(pageName: string, data: UpdateData<unknown>) {
-    updateDoc(pageDocument(this.#firestore, pageName), data).then(() => {
-      console.log('successfully updated');
-    })
+  // resolves once the server has the change
+  updatePageData(pageName: string, data: UpdateData<unknown>): Promise<void> {
+    return updateDoc(pageDocument(this.#firestore, pageName), data);
   }
 }

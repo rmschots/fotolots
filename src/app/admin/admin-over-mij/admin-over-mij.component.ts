@@ -47,6 +47,7 @@ export class AdminOverMijComponent extends BaseAdminComponent<OverMijPage, OverM
       if (results) {
         const picturesFormControl = this.fg.controls.imageId;
         picturesFormControl.setValue(results[0].id);
+        picturesFormControl.markAsDirty();
         this.#cdr.detectChanges();
       }
     });

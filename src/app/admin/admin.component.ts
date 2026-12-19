@@ -1,7 +1,8 @@
-import { Component, computed, inject, OnInit, signal, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, HostListener, inject, OnInit, signal, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { of } from 'rxjs';
 import { Auth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut } from '@angular/fire/auth';
 import { environment } from '../../environments/environment';
+import { UnsavedChangesService } from './services/unsaved-changes.service';
 
 
 @Component({
@@ -13,6 +14,7 @@ import { environment } from '../../environments/environment';
 })
 export class AdminComponent implements OnInit {
   #auth: Auth = inject(Auth);
+  #unsavedChanges = inject(UnsavedChangesService);
 
   userEmail: WritableSignal<string | undefined> = signal(undefined);
   isLoggedIn = computed(() => !!this.userEmail());
@@ -33,7 +35,16 @@ export class AdminComponent implements OnInit {
     });
   }
 
+  // closing or reloading the tab with changes that aren't saved yet
+  @HostListener('window:beforeunload', ['$event'])
+  warnBeforeUnload(event: BeforeUnloadEvent) {
+    if (this.#unsavedChanges.hasUnsavedChanges()) {
+      event.preventDefault();
+    }
+  }
+
   signOut() {
+    if (!this.#unsavedChanges.confirmLeave()) return;
     signOut(this.#auth).then(() => {
       console.log('successfully signed out');
     });

@@ -47,7 +47,9 @@
         </div>
       </mat-card-content>
       <mat-card-actions>
-        <button mat-flat-button class="save-button" (click)="submitForm()">SAVE</button>
+        <button mat-flat-button class="save-button" (click)="submitForm()" [disabled]="saving() || fg.pristine">
+          {{ saving() ? 'Opslaan…' : fg.dirty ? 'Opslaan' : 'Opgeslagen' }}
+        </button>
       </mat-card-actions>
     </mat-card>
   </form>

@@ -1,5 +1,5 @@
 <mat-toolbar>
-  <a mat-icon-button class="toolbar-margin-right" routerLink="/">
+  <a mat-icon-button class="toolbar-margin-right" routerLink="/" aria-label="Naar de website">
     <mat-icon>home</mat-icon>
   </a>
   <span class="toolbar-margin-right">Admin</span>
@@ -19,7 +19,8 @@
 </mat-toolbar>
 
 @if (isLoggedIn()) {
-  <mat-tab-group>
+  <!-- preserveContent keeps each tab's form, and edits that aren't saved yet, when switching tabs -->
+  <mat-tab-group [preserveContent]="true">
     <mat-tab label="Portfolio">
       <app-admin-portfolio></app-admin-portfolio>
     </mat-tab>

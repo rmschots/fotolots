@@ -15,6 +15,8 @@ import { AdminPortfolioComponent } from './admin-portfolio/admin-portfolio.compo
 import { AdminDienstenComponent } from './admin-diensten/admin-diensten.component';
 import { AdminContactComponent } from './admin-contact/admin-contact.component';
 import { AdminPageService } from './services/admin-page.service';
+import { UnsavedChangesService } from './services/unsaved-changes.service';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { MatDialogModule } from '@angular/material/dialog';
 import { UploadDialogComponent } from './utils/upload-dialog/upload-dialog.component';
@@ -55,10 +57,12 @@ import { getStorage, provideStorage } from '@angular/fire/storage';
     MatListModule,
     MatProgressBarModule,
     MatProgressSpinnerModule,
-    DragDropModule
+    DragDropModule,
+    MatSnackBarModule
   ],
   providers: [
     AdminPageService,
+    UnsavedChangesService,
     // Only the admin pages need Auth and Storage, so keep them out of the initial bundle
     provideAuth(() => getAuth()),
     provideStorage(() => getStorage())

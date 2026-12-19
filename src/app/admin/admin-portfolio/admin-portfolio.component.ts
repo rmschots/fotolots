@@ -43,9 +43,10 @@ export class AdminPortfolioComponent extends BaseAdminComponent<PortfolioPage, P
   );
 
   override prepareFormGroupForData(data: PortfolioPage): void {
-    this.fg.controls.categories = new FormArray(
+    // setControl rather than assigning the control, so the form tracks changes inside the new array
+    this.fg.setControl('categories', new FormArray(
       (data.categories || []).map(category => this.createCategoryFormGroup(category))
-    );
+    ));
     this.#cdr.detectChanges();
   }
 

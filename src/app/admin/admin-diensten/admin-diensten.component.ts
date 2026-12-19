@@ -63,18 +63,22 @@ export class AdminDienstenComponent extends BaseAdminComponent<DienstenPage, Die
       inclusions: new FormArray<FormControl<string>>([]),
       price: new FormControl<string>('', {nonNullable: true})
     }));
+    this.fg.markAsDirty();
   }
 
   removeDienst(index: number) {
-    this.fg.controls.diensten.removeAt(index)
+    this.fg.controls.diensten.removeAt(index);
+    this.fg.markAsDirty();
   }
 
   addInclusion(dienstIndex: number) {
     this.fg.controls.diensten.at(dienstIndex).controls.inclusions.push(new FormControl<string>('', {nonNullable: true}));
+    this.fg.markAsDirty();
   }
 
   removeInclusion(dienstIndex: number, index: number) {
-    this.fg.controls.diensten.at(dienstIndex).controls.inclusions.removeAt(index)
+    this.fg.controls.diensten.at(dienstIndex).controls.inclusions.removeAt(index);
+    this.fg.markAsDirty();
   }
 
   setImage(dienstIndex: number) {
@@ -89,6 +93,7 @@ export class AdminDienstenComponent extends BaseAdminComponent<DienstenPage, Die
       if (results) {
         const picturesFormControl = this.fg.controls.diensten.at(dienstIndex).controls.imageId;
         picturesFormControl.setValue(results[0].id);
+        picturesFormControl.markAsDirty();
         this.#cdr.detectChanges();
       }
     });
