@@ -26,5 +26,11 @@
         </li>
       }
     </ul>
+  } @else {
+    <ul class="diensten-list" role="status" aria-label="Laden">
+      @for (tile of [1, 2, 3, 4, 5]; track tile) {
+        <li><span class="dienst-tile tile-placeholder"></span></li>
+      }
+    </ul>
   }
 </section>

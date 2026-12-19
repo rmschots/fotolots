@@ -17,9 +17,6 @@
     [ngStyle]="{'object-fit': objectFit()}"
     />
   @if (!placeHolderLoaded()) {
-    <div class="placeholder-placeholder" aria-hidden="true">
-      <mat-icon>image</mat-icon>
-      <p>Loading...</p>
-    </div>
+    <div class="placeholder-placeholder" aria-hidden="true"></div>
   }
 </div>

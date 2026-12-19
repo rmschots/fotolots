@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.loading-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.line,
+.photo {
+  display: block;
+  border-radius: 4px;
+  background-color: #f4f1ec;
+}
+
+.line {
+  height: 16px;
+}
+
+.photo {
+  height: 300px;
+  margin-top: 16px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-placeholder {
+    animation: none;
+  }
+}

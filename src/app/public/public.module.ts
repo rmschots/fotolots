@@ -19,6 +19,7 @@ import { LightgalleryModule } from 'lightgallery/angular';
 import { MatTabsModule } from '@angular/material/tabs';
 import { OptimizedImageComponent } from './shared/optimized-image/optimized-image.component';
 import { FooterComponent } from './shared/footer/footer.component';
+import { LoadingPlaceholderComponent } from './shared/loading-placeholder/loading-placeholder.component';
 
 
 @NgModule({
@@ -30,7 +31,8 @@ import { FooterComponent } from './shared/footer/footer.component';
     DienstenComponent,
     OverMijComponent,
     OptimizedImageComponent,
-    FooterComponent
+    FooterComponent,
+    LoadingPlaceholderComponent
   ],
   imports: [
     SharedModule,

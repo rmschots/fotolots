@@ -3,7 +3,8 @@
 }
 
 a.is-active {
-  background-color: rgb(230, 236, 248);
+  // a darker shade of the footer's beige
+  background-color: #ebe4da;
 }
 
 .toolbar {
@@ -18,10 +19,11 @@ a.is-active {
 .nav-links {
   display: contents;
 
-  // the size the links had when their text was wrapped in an h4
+  // the same lettering as the service names on the home page
   a.mat-mdc-button {
-    font: 400 22px/28px Montserrat, sans-serif;
-    letter-spacing: 0;
+    font: 500 15px/20px Montserrat, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 }
 

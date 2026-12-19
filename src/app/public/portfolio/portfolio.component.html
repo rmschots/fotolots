@@ -1,5 +1,5 @@
-<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center" [preserveContent]="true">
-  @if (tabs$ | async; as tabs) {
+@if (tabs$ | async; as tabs) {
+  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center" [preserveContent]="true">
     @for (tab of tabs; track tab.label) {
       <mat-tab [label]="tab.label">
         <ng-template matTabContent>
@@ -26,5 +26,7 @@
         </ng-template>
       </mat-tab>
     }
-  }
-</mat-tab-group>
+  </mat-tab-group>
+} @else {
+  <app-loading-placeholder class="page-placeholder" [lines]="0" [photo]="true"></app-loading-placeholder>
+}

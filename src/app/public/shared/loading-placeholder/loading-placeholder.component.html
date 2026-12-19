@@ -1,0 +1,8 @@
+<div class="loading-placeholder" role="status" aria-label="Laden">
+  @for (width of lineWidths(); track $index) {
+    <span class="line" [style.width.%]="width"></span>
+  }
+  @if (photo()) {
+    <span class="photo"></span>
+  }
+</div>
