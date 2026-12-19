@@ -1,3 +1,9 @@
+<datalist id="portfolio-types">
+  @for (type of typeSuggestions$ | async; track type) {
+    <option [value]="type"></option>
+  }
+</datalist>
+
 <form [formGroup]="fg">
   <div formArrayName="categories" cdkDropList (cdkDropListDropped)="onCategoryDrop($event)">
     @for (category of fg.controls.categories.controls; track category.controls.name; let i = $index) {
@@ -6,6 +12,11 @@
           <mat-icon>drag_indicator</mat-icon>
         </div>
         <h3>{{ category.get('name')?.value }}</h3>
+        <mat-form-field class="type-field">
+          <mat-label>Type (tabblad op de portfolio)</mat-label>
+          <input matInput formControlName="type" list="portfolio-types" (change)="submitForm()">
+          <mat-hint>Categorieën met hetzelfde type komen samen onder één tabblad</mat-hint>
+        </mat-form-field>
         <button mat-raised-button class="add-photos-button" (click)="addPhotosToCategory(i)">Add Photos</button>
         <button mat-raised-button class="remove-category-button" (click)="removeCategory(i)">Remove Category</button>
 

@@ -14,3 +14,10 @@ section {
   width: calc(100% - 64px);
   max-width: 1200px;
 }
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}

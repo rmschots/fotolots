@@ -4,7 +4,11 @@ import { BaseAdminComponent } from '../utils/base-admin-page.component';
 import { ContactPage } from '../../shared/page';
 
 type ContactPageForm = {
-  description: FormControl<string>
+  description: FormControl<string>;
+  phone: FormControl<string>;
+  email: FormControl<string>;
+  instagram: FormControl<string>;
+  vatNumber: FormControl<string>;
 };
 
 @Component({
@@ -20,7 +24,11 @@ export class AdminContactComponent extends BaseAdminComponent<ContactPage, Conta
 
   override initFormGroup(): FormGroup<ContactPageForm> {
     return new FormGroup<ContactPageForm>({
-      description: new FormControl<string>('', {nonNullable: true})
+      description: new FormControl<string>('', {nonNullable: true}),
+      phone: new FormControl<string>('', {nonNullable: true}),
+      email: new FormControl<string>('', {nonNullable: true}),
+      instagram: new FormControl<string>('', {nonNullable: true}),
+      vatNumber: new FormControl<string>('', {nonNullable: true})
     });
   }
 

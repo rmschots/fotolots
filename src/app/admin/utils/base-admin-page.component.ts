@@ -24,7 +24,8 @@ export abstract class BaseAdminComponent<T extends ɵFormGroupRawValue<FT>, FT e
       .pipe(untilDestroyed((this)))
       .subscribe(data => {
         this.prepareFormGroupForData(data);
-        this.fg.setValue(data);
+        // patchValue rather than setValue: documents saved before a field was added don't have it yet
+        this.fg.patchValue(data);
         this.dataLoaded.set(true);
       });
   }

@@ -28,6 +28,21 @@
   padding: 16px; /* Add some padding to the text content */
 }
 
+.call-to-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 16px;
+}
+
+.price {
+  margin: 0;
+  font-family: Montserrat, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
 .image-container {
   order: 1;
 

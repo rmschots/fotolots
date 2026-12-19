@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PageService } from '../services/page.service';
 import { ContactPage } from '../../shared/page';
+import { contactLinks } from '../shared/contact-links';
 
 @Component({
   selector: 'app-contact',
@@ -12,5 +13,5 @@ import { ContactPage } from '../../shared/page';
 export class ContactComponent {
   #pageService: PageService = inject(PageService);
   pageData$ = this.#pageService.readPageData<ContactPage>('contact');
-
+  contactLinks = contactLinks;
 }

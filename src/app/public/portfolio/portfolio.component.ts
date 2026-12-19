@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, HostListener, inject, signal } from '@angular/core';
 import { PageService } from '../services/page.service';
-import { PortfolioPage } from '../../shared/page';
+import { PortfolioPage, PortfolioPageCategory } from '../../shared/page';
+import { map } from 'rxjs';
 import '@appnest/masonry-layout';
 import { LightGallerySettings } from 'lightgallery/lg-settings';
 
@@ -13,7 +14,9 @@ import { LightGallerySettings } from 'lightgallery/lg-settings';
 })
 export class PortfolioComponent {
   #pageService: PageService = inject(PageService);
-  pageData$ = this.#pageService.readPageData<PortfolioPage>('portfolio');
+  tabs$ = this.#pageService.readPageData<PortfolioPage>('portfolio').pipe(
+    map(page => groupCategoriesByType(page.categories))
+  );
   columns = signal(this.determineColumnCount());
 
   constructor() {
@@ -65,6 +68,39 @@ export class PortfolioComponent {
       return '/assets/processing.png';
     };
   }
+}
+
+type PortfolioTab = {
+  label: string;
+  shoots: { category: PortfolioPageCategory, title: string }[];
+};
+
+// One tab per type, in the order the types first appear; a category without a type gets a tab of its own
+function groupCategoriesByType(categories: PortfolioPageCategory[]): PortfolioTab[] {
+  const tabs: PortfolioTab[] = [];
+  const tabsByType = new Map<string, PortfolioTab>();
+  for (const category of categories) {
+    const type = category.type?.trim();
+    if (!type) {
+      tabs.push({label: category.name, shoots: [{category, title: category.name}]});
+      continue;
+    }
+    let tab = tabsByType.get(type.toLowerCase());
+    if (!tab) {
+      tab = {label: type, shoots: []};
+      tabsByType.set(type.toLowerCase(), tab);
+      tabs.push(tab);
+    }
+    tab.shoots.push({category, title: shootTitle(category.name, type)});
+  }
+  return tabs;
+}
+
+// "Huwelijk G&M" under the tab "Huwelijk" -> "G&M"
+function shootTitle(categoryName: string, type: string): string {
+  return categoryName.toLowerCase().startsWith(`${type.toLowerCase()} `)
+    ? categoryName.slice(type.length + 1)
+    : categoryName;
 }
 
 // lightgallery.css is a separate, non-injected style bundle (see angular.json) so it stays out of

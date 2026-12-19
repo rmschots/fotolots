@@ -6,6 +6,23 @@
           <mat-label>Contact tekst</mat-label>
           <textarea matInput rows="10" formControlName="description"></textarea>
         </mat-form-field>
+        <p>Deze gegevens verschijnen als knoppen op de contactpagina en onderaan elke pagina.</p>
+        <mat-form-field>
+          <mat-label>Telefoon (ook voor WhatsApp)</mat-label>
+          <input matInput type="tel" formControlName="phone" placeholder="0473 59 22 21">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>E-mail</mat-label>
+          <input matInput type="email" formControlName="email">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Instagram-gebruikersnaam</mat-label>
+          <input matInput formControlName="instagram" placeholder="fotolots">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Ondernemingsnummer</mat-label>
+          <input matInput formControlName="vatNumber" placeholder="BE 1013.104.028">
+        </mat-form-field>
       </mat-card-content>
       <mat-card-actions>
         <button mat-flat-button class="save-button" (click)="submitForm()">SAVE</button>

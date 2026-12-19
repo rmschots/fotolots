@@ -15,6 +15,8 @@ export type PortfolioPagePicture = {
 
 export type PortfolioPageCategory = {
   name: string;
+  // the portfolio tab the category is shown under, e.g. "Huwelijk"; empty gives the category a tab of its own
+  type: string;
   pictures: PortfolioPagePicture[]
 };
 
@@ -33,9 +35,14 @@ export type DienstenPage = {
     imageId: string;
     description: string;
     inclusions: string[];
+    price: string;
   }[]
 }
 
 export type ContactPage = {
   description: string;
+  phone: string;
+  email: string;
+  instagram: string;
+  vatNumber: string;
 }

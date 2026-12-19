@@ -1,0 +1,29 @@
+@let contact = contact$ | async;
+<footer>
+  <div class="footer-content">
+    <div class="brand">
+      <span class="brand-name">Fotolots</span>
+      <span>Charlotte Mangelschots</span>
+    </div>
+    @if (contact) {
+      <ul class="links">
+        @for (link of contactLinks(contact); track link.href) {
+          <li>
+            <a [href]="link.href"
+               [attr.target]="link.external ? '_blank' : null"
+               [attr.rel]="link.external ? 'noopener' : null">
+              <mat-icon aria-hidden="true">{{ link.icon }}</mat-icon>
+              {{ link.text }}
+            </a>
+          </li>
+        }
+      </ul>
+    }
+    <div class="legal">
+      @if (contact?.vatNumber) {
+        <span>Ondernemingsnummer {{ contact?.vatNumber }}</span>
+      }
+      <span>© {{ year }} Fotolots</span>
+    </div>
+  </div>
+</footer>

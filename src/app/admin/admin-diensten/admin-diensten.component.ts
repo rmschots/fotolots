@@ -10,6 +10,7 @@ type DienstForm = {
   imageId: FormControl<string>;
   description: FormControl<string>;
   inclusions: FormArray<FormControl<string>>;
+  price: FormControl<string>;
 }
 
 type DienstenPageForm = {
@@ -44,7 +45,8 @@ export class AdminDienstenComponent extends BaseAdminComponent<DienstenPage, Die
         name: new FormControl<string>('', {nonNullable: true}),
         description: new FormControl<string>('', {nonNullable: true}),
         imageId: new FormControl<string>('', {nonNullable: true}),
-        inclusions: new FormArray(dienst.inclusions.map(() => new FormControl('', {nonNullable: true})))
+        inclusions: new FormArray(dienst.inclusions.map(() => new FormControl('', {nonNullable: true}))),
+        price: new FormControl<string>('', {nonNullable: true})
       }));
     });
   }
@@ -58,7 +60,8 @@ export class AdminDienstenComponent extends BaseAdminComponent<DienstenPage, Die
       name: new FormControl<string>('', {nonNullable: true}),
       description: new FormControl<string>('', {nonNullable: true}),
       imageId: new FormControl<string>('', {nonNullable: true}),
-      inclusions: new FormArray<FormControl<string>>([])
+      inclusions: new FormArray<FormControl<string>>([]),
+      price: new FormControl<string>('', {nonNullable: true})
     }));
   }
 

@@ -40,3 +40,8 @@ mat-drawer-container {
 .toolbar-logo {
   height: 100%;
 }
+
+// keeps the footer at the bottom of the window on short pages
+.content {
+  min-height: calc(100dvh - var(--toolbar-height));
+}

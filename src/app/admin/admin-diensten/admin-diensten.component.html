@@ -14,6 +14,10 @@
                 <mat-label>omschrijving</mat-label>
                 <textarea matInput rows="5" formControlName="description"></textarea>
               </mat-form-field>
+              <mat-form-field>
+                <mat-label>Prijs</mat-label>
+                <input matInput formControlName="price" placeholder="Vanaf €300">
+              </mat-form-field>
               @if (dienst.controls.imageId.value) {
                 <img [src]="generateUrlSmall(dienst.controls.imageId.value)"
                      [alt]="dienst.controls.imageId.value"

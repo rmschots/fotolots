@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BaseAdminComponent } from '../utils/base-admin-page.component';
-import { PortfolioPage, PortfolioPageCategory, PortfolioPagePicture } from '../../shared/page';
+import { HomePage, PortfolioPage, PortfolioPageCategory, PortfolioPagePicture } from '../../shared/page';
 import { MatDialog } from '@angular/material/dialog';
 import { AddCategoryDialogComponent } from './add-category-dialog/add-category-dialog.component';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { UploadDialogComponent, UploadParams, UploadResult } from '../utils/upload-dialog/upload-dialog.component';
+import { AdminPageService } from '../services/admin-page.service';
+import { map } from 'rxjs';
 
 type PortfolioPageForm = {
   categories: FormArray<FormGroup<CategoryForm>>;
@@ -13,6 +15,7 @@ type PortfolioPageForm = {
 
 type CategoryForm = {
   name: FormControl<string>;
+  type: FormControl<string>;
   pictures: FormArray<FormGroup<PictureForm>>;
 };
 
@@ -34,6 +37,10 @@ type PictureForm = {
 export class AdminPortfolioComponent extends BaseAdminComponent<PortfolioPage, PortfolioPageForm> {
   #dialog: MatDialog = inject(MatDialog);
   #cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
+  // the services on the home page make good portfolio tabs
+  typeSuggestions$ = inject(AdminPageService).readPageData<HomePage>('home').pipe(
+    map(home => home.diensten.map(dienst => dienst.category))
+  );
 
   override prepareFormGroupForData(data: PortfolioPage): void {
     this.fg.controls.categories = new FormArray(
@@ -59,7 +66,7 @@ export class AdminPortfolioComponent extends BaseAdminComponent<PortfolioPage, P
 
     dialogRef.afterClosed().subscribe((categoryName: string) => {
       if (categoryName) {
-        this.fg.controls.categories.push(this.createCategoryFormGroup({name: categoryName, pictures: []}));
+        this.fg.controls.categories.push(this.createCategoryFormGroup({name: categoryName, type: '', pictures: []}));
         this.#cdr.detectChanges();
         this.submitForm();
       }
@@ -111,6 +118,7 @@ export class AdminPortfolioComponent extends BaseAdminComponent<PortfolioPage, P
   private createCategoryFormGroup(category: PortfolioPageCategory): FormGroup<CategoryForm> {
     return new FormGroup<CategoryForm>({
       name: new FormControl(category.name, {validators: [Validators.required], nonNullable: true}),
+      type: new FormControl(category.type ?? '', {nonNullable: true}),
       pictures: new FormArray(
         category.pictures.map(picture => this.createPictureFormGroup(picture))
       )

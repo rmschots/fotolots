@@ -18,6 +18,7 @@ import { MatCardModule } from '@angular/material/card';
 import { LightgalleryModule } from 'lightgallery/angular';
 import { MatTabsModule } from '@angular/material/tabs';
 import { OptimizedImageComponent } from './shared/optimized-image/optimized-image.component';
+import { FooterComponent } from './shared/footer/footer.component';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { OptimizedImageComponent } from './shared/optimized-image/optimized-imag
     ContactComponent,
     DienstenComponent,
     OverMijComponent,
-    OptimizedImageComponent
+    OptimizedImageComponent,
+    FooterComponent
   ],
   imports: [
     SharedModule,

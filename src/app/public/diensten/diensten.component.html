@@ -18,6 +18,12 @@
                 }
               </mat-list>
             </section>
+            <div class="call-to-action">
+              @if (category.price) {
+                <p class="price">{{ category.price }}</p>
+              }
+              <a mat-flat-button routerLink="/contact">Contacteer mij</a>
+            </div>
           </div>
           <div class="image-container">
             <app-optimized-image
