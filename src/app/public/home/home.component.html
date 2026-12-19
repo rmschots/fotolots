@@ -15,9 +15,9 @@
         <li>
           <a class="dienst-tile" routerLink="/diensten" [fragment]="anchor(dienst.name)">
             <app-optimized-image
-              [src]="generateUrlMedium(dienst.imageId)"
-              [generateAlternativeUrlFn]="generateAlternativeUrl(dienst.imageId)"
-              [placeholderSrc]="generateUrlSmall(dienst.imageId)"
+              [src]="imageUrl(dienst.imageId, '600x900')"
+              [generateAlternativeUrlFn]="fallback(dienst.imageId)"
+              [placeholderSrc]="imageUrl(dienst.imageId, '150x150')"
               alt=""
               [objectFit]="'cover'"
             ></app-optimized-image>

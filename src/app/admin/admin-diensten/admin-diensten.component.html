@@ -19,9 +19,9 @@
                 <input matInput formControlName="price" placeholder="Vanaf €300">
               </mat-form-field>
               @if (dienst.controls.imageId.value) {
-                <img [src]="generateUrlSmall(dienst.controls.imageId.value)"
+                <img [src]="thumbnailUrl(dienst.controls.imageId.value)"
                      [alt]="dienst.controls.imageId.value"
-                     (error)="getAlternativePicture($event)"
+                     (error)="showProcessingImage($event)"
                      class="thumbnail">
               }
               <button mat-button (click)="setImage(index)">Foto veranderen</button>

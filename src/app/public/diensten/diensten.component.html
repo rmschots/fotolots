@@ -27,11 +27,11 @@
           </div>
           <div class="image-container">
             <app-optimized-image
-              [src]="generateUrlBig(category.imageId)"
-              [srcset]="generateSrcset(category.imageId)"
+              [src]="imageUrl(category.imageId, '1920x1920')"
+              [srcset]="srcset(category.imageId)"
               sizes="(min-width: 800px) 400px, 100vw"
-              [generateAlternativeUrlFn]="generateAlternativeUrl(category.imageId)"
-              [placeholderSrc]="generateUrlSmall(category.imageId)"
+              [generateAlternativeUrlFn]="fallback(category.imageId)"
+              [placeholderSrc]="imageUrl(category.imageId, '150x150')"
               [alt]="category.name"
               [objectFit]="'cover'"
             ></app-optimized-image>

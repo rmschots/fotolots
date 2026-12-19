@@ -3,13 +3,14 @@ import { ActivatedRoute } from '@angular/router';
 import { tap } from 'rxjs';
 import { PageService } from '../services/page.service';
 import { DienstenPage } from '../../shared/page';
+import { dienstAnchor } from '../shared/dienst-anchor';
 import {
-  dienstAnchor,
-  dienstImageFallback,
-  dienstImageSrcset,
-  dienstImageUrlBig,
-  dienstImageUrlSmall
-} from '../shared/dienst-image';
+  DIENSTEN_FOLDER,
+  ImageSize,
+  nextSmallerImageUrl,
+  storageImageSrcset,
+  storageImageUrl
+} from '../../shared/storage-image';
 
 @Component({
   selector: 'app-diensten',
@@ -29,10 +30,9 @@ export class DienstenComponent {
     tap(() => afterNextRender(() => this.#scrollToFragment(), {injector: this.#injector}))
   );
 
-  generateUrlSmall = dienstImageUrlSmall;
-  generateUrlBig = dienstImageUrlBig;
-  generateAlternativeUrl = dienstImageFallback;
-  generateSrcset = dienstImageSrcset;
+  imageUrl = (imageId: string, size: ImageSize) => storageImageUrl(DIENSTEN_FOLDER, imageId, size);
+  srcset = (imageId: string) => storageImageSrcset(DIENSTEN_FOLDER, imageId, ['600x900', '1920x1920']);
+  fallback = (imageId: string) => nextSmallerImageUrl(DIENSTEN_FOLDER, imageId);
   anchor = dienstAnchor;
 
   #scrollToFragment() {

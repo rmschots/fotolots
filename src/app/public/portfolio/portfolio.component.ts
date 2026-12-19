@@ -4,6 +4,13 @@ import { PortfolioPage, PortfolioPageCategory, PortfolioPagePicture } from '../.
 import { map } from 'rxjs';
 import '@appnest/masonry-layout';
 import { LightGallerySettings } from 'lightgallery/lg-settings';
+import {
+  ImageSize,
+  nextSmallerImageUrl,
+  portfolioFolder,
+  storageImageSrcset,
+  storageImageUrl
+} from '../../shared/storage-image';
 
 @Component({
   selector: 'app-portfolio',
@@ -25,33 +32,17 @@ export class PortfolioComponent {
     loadLightgalleryStyles(inject(DOCUMENT));
   }
 
-  generateUrlSmall(category: string, pictureId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/portfolio%2F${categoryFolder(category)}%2Fresized%2F${pictureId}_150x150.avif?alt=media`;
-  }
-
-  generateUrlMedium(category: string, pictureId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/portfolio%2F${categoryFolder(category)}%2Fresized%2F${pictureId}_600x900.avif?alt=media`;
-  }
-
-  generateUrlBig(category: string, pictureId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/portfolio%2F${categoryFolder(category)}%2Fresized%2F${pictureId}_1920x1920.avif?alt=media`;
-  }
-
-  generateUrlHuge(category: string, pictureId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/portfolio%2F${categoryFolder(category)}%2Fresized%2F${pictureId}_5000x5000.avif?alt=media`;
-  }
+  imageUrl = (category: string, pictureId: string, size: ImageSize) =>
+    storageImageUrl(portfolioFolder(category), pictureId, size);
+  fallback = (category: string, pictureId: string) => nextSmallerImageUrl(portfolioFolder(category), pictureId);
 
   // the grid shows the 600x900 version where that is sharp enough, the 1920x1920 one elsewhere
-  gridSrcset(category: string, picture: PortfolioPagePicture) {
-    return `${this.generateUrlMedium(category, picture.id)} ${resizedWidth(picture, 600, 900)}w, `
-      + `${this.generateUrlBig(category, picture.id)} ${resizedWidth(picture, 1920, 1920)}w`;
-  }
+  gridSrcset = (category: string, picture: PortfolioPagePicture) =>
+    storageImageSrcset(portfolioFolder(category), picture.id, ['600x900', '1920x1920'], picture);
 
   // the lightbox shows the 1920x1920 version on phones and small screens, the 5000x5000 one on large or sharp screens
-  lightboxSrcset(category: string, picture: PortfolioPagePicture) {
-    return `${this.generateUrlBig(category, picture.id)} ${resizedWidth(picture, 1920, 1920)}w, `
-      + `${this.generateUrlHuge(category, picture.id)} ${resizedWidth(picture, 5000, 5000)}w`;
-  }
+  lightboxSrcset = (category: string, picture: PortfolioPagePicture) =>
+    storageImageSrcset(portfolioFolder(category), picture.id, ['1920x1920', '5000x5000'], picture);
 
   settings: LightGallerySettings = {
     counter: false,
@@ -68,30 +59,6 @@ export class PortfolioComponent {
   private determineColumnCount(): number {
     return Math.max(2, Math.ceil(window.innerWidth / 600));
   }
-
-  generateAlternativeUrl(category: string, pictureId: string): (currentUrl: string) => string {
-    return (currentUrl: string) => {
-      if (currentUrl === this.generateUrlHuge(category, pictureId)) {
-        return this.generateUrlBig(category, pictureId);
-      } else if (currentUrl === this.generateUrlBig(category, pictureId)) {
-        return this.generateUrlMedium(category, pictureId);
-      } else if (currentUrl === this.generateUrlMedium(category, pictureId)) {
-        return this.generateUrlSmall(category, pictureId);
-      }
-      return '/assets/processing.png';
-    };
-  }
-}
-
-// the Storage folder of a category, encoded: names like "Huwelijk G&M" contain a space, which would split a URL in
-// a srcset
-function categoryFolder(category: string): string {
-  return encodeURIComponent(category.toLowerCase());
-}
-
-// the width of a resized version, which the resize extension fits inside a box of the given size
-function resizedWidth(picture: PortfolioPagePicture, boxWidth: number, boxHeight: number): number {
-  return Math.round(picture.width * Math.min(1, boxWidth / picture.width, boxHeight / picture.height));
 }
 
 type PortfolioTab = {

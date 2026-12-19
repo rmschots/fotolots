@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { DIENSTEN_FOLDER, showProcessingImage, storageImageUrl } from '../../shared/storage-image';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 import { BaseAdminComponent } from '../utils/base-admin-page.component';
 import { DienstenPage } from '../../shared/page';
@@ -85,7 +86,7 @@ export class AdminDienstenComponent extends BaseAdminComponent<DienstenPage, Die
     const dialogRef = this.#dialog.open(UploadDialogComponent, {
       width: '500px',
       data: {
-        path: `diensten`,
+        path: DIENSTEN_FOLDER,
         multi: false
       } as UploadParams
     });
@@ -99,15 +100,6 @@ export class AdminDienstenComponent extends BaseAdminComponent<DienstenPage, Die
     });
   }
 
-  generateUrlSmall(imageId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/diensten%2Fresized%2F${imageId}_150x150.avif?alt=media`;
-
-  }
-
-  getAlternativePicture(event: ErrorEvent) {
-    const errorImage = '/assets/processing.png';
-    if ((event.target as HTMLImageElement).src !== errorImage) {
-      (event.target as HTMLImageElement).src = errorImage;
-    }
-  }
+  thumbnailUrl = (imageId: string) => storageImageUrl(DIENSTEN_FOLDER, imageId, '150x150');
+  showProcessingImage = showProcessingImage;
 }

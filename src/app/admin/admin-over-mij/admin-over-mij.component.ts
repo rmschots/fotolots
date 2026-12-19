@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { OVER_MIJ_FOLDER, showProcessingImage, storageImageUrl } from '../../shared/storage-image';
 import { FormControl, FormGroup } from '@angular/forms';
 import { OverMijPage } from '../../shared/page';
 import { BaseAdminComponent } from '../utils/base-admin-page.component';
@@ -39,7 +40,7 @@ export class AdminOverMijComponent extends BaseAdminComponent<OverMijPage, OverM
     const dialogRef = this.#dialog.open(UploadDialogComponent, {
       width: '500px',
       data: {
-        path: `overMij`,
+        path: OVER_MIJ_FOLDER,
         multi: false
       } as UploadParams
     });
@@ -53,15 +54,6 @@ export class AdminOverMijComponent extends BaseAdminComponent<OverMijPage, OverM
     });
   }
 
-  generateUrlSmall(imageId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/overMij%2Fresized%2F${imageId}_150x150.avif?alt=media`;
-
-  }
-
-  getAlternativePicture(event: ErrorEvent) {
-    const errorImage = '/assets/processing.png';
-    if ((event.target as HTMLImageElement).src !== errorImage) {
-      (event.target as HTMLImageElement).src = errorImage;
-    }
-  }
+  thumbnailUrl = (imageId: string) => storageImageUrl(OVER_MIJ_FOLDER, imageId, '150x150');
+  showProcessingImage = showProcessingImage;
 }

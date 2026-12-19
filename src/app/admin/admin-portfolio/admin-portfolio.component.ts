@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { portfolioFolder, showProcessingImage, storageImageUrl } from '../../shared/storage-image';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BaseAdminComponent } from '../utils/base-admin-page.component';
 import { HomePage, PortfolioPage, PortfolioPageCategory, PortfolioPagePicture } from '../../shared/page';
@@ -85,7 +86,7 @@ export class AdminPortfolioComponent extends BaseAdminComponent<PortfolioPage, P
     const dialogRef = this.#dialog.open(UploadDialogComponent, {
       width: '500px',
       data: {
-        path: `portfolio/${(categoryName.value.toLowerCase())}`,
+        path: portfolioFolder(categoryName.value),
         multi: true
       } as UploadParams
     });
@@ -148,17 +149,6 @@ export class AdminPortfolioComponent extends BaseAdminComponent<PortfolioPage, P
     });
   }
 
-  generateUrlSmall(category: string, pictureId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/portfolio%2F${category.toLowerCase()}%2Fresized%2F${pictureId}_150x150.avif?alt=media`;
-  }
-
-  getAlternativePicture(event: ErrorEvent) {
-    const errorImage = '/assets/processing.png';
-    if ((event.target as HTMLImageElement).src !== errorImage) {
-      (event.target as HTMLImageElement).src = errorImage;
-    }
-  }
-
   onCategoryDrop(event: CdkDragDrop<string[]>) {
     if (event.previousIndex != event.currentIndex) {
       const categoriesArray = this.fg.controls.categories;
@@ -176,4 +166,8 @@ export class AdminPortfolioComponent extends BaseAdminComponent<PortfolioPage, P
       this.submitForm();
     }
   }
+
+  thumbnailUrl = (category: string, pictureId: string) =>
+    storageImageUrl(portfolioFolder(category), pictureId, '150x150');
+  showProcessingImage = showProcessingImage;
 }

@@ -1,10 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  DIENSTEN_FOLDER,
+  HOME_DIENSTEN_FOLDER,
+  IMAGE_SIZES,
+  OVER_MIJ_FOLDER,
+  portfolioFolder
+} from '../../shared/storage-image';
 import { deleteObject, list, ref, Storage } from '@angular/fire/storage';
 import { AdminPageService } from '../services/admin-page.service';
 import { DienstenPage, HomePage, OverMijPage, PortfolioPage } from '../../shared/page';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-const RESOLUTIONS = ['150x150', '600x900', '1920x1920', '5000x5000'];
 
 @UntilDestroy()
 @Component({
@@ -58,7 +64,7 @@ export class AdminMaintenanceComponent {
       this.#adminPageService.readPageData<HomePage>('home')
         .pipe(untilDestroyed(this))
         .subscribe(page => {
-          this.deleteFloatingFilesFromPage('home/diensten', page.diensten.map(d => d.imageId), resolve);
+          this.deleteFloatingFilesFromPage(HOME_DIENSTEN_FOLDER, page.diensten.map(d => d.imageId), resolve);
         });
     });
   }
@@ -70,7 +76,7 @@ export class AdminMaintenanceComponent {
         .subscribe(page => {
           const categoriesPromises = page.categories.map(category => {
             const imageIds = category.pictures.map(picture => picture.id);
-            return this.deleteFloatingFilesFromPage(`portfolio/${category.name.toLowerCase()}`, imageIds, resolve);
+            return this.deleteFloatingFilesFromPage(portfolioFolder(category.name), imageIds, resolve);
           });
           Promise.all(categoriesPromises).then(() => resolve());
         });
@@ -82,7 +88,7 @@ export class AdminMaintenanceComponent {
       this.#adminPageService.readPageData<OverMijPage>('overMij')
         .pipe(untilDestroyed(this))
         .subscribe(page => {
-          this.deleteFloatingFilesFromPage('overMij', [page.imageId], resolve);
+          this.deleteFloatingFilesFromPage(OVER_MIJ_FOLDER, [page.imageId], resolve);
         });
     });
   }
@@ -92,7 +98,7 @@ export class AdminMaintenanceComponent {
       this.#adminPageService.readPageData<DienstenPage>('diensten')
         .pipe(untilDestroyed(this))
         .subscribe(page => {
-          this.deleteFloatingFilesFromPage('diensten', page.diensten.map(d => d.imageId), resolve);
+          this.deleteFloatingFilesFromPage(DIENSTEN_FOLDER, page.diensten.map(d => d.imageId), resolve);
         });
     });
   }
@@ -144,7 +150,7 @@ export class AdminMaintenanceComponent {
         .pipe(untilDestroyed(this))
         .subscribe(page => {
           const promises = page.diensten.map(dienst =>
-            this.checkMissingFilesForImageId('home/diensten', dienst.imageId)
+            this.checkMissingFilesForImageId(HOME_DIENSTEN_FOLDER, dienst.imageId)
           );
           Promise.all(promises).then(() => resolve());
         });
@@ -158,7 +164,7 @@ export class AdminMaintenanceComponent {
         .subscribe(page => {
           const promises = page.categories.flatMap(category =>
             category.pictures.map(picture =>
-              this.checkMissingFilesForImageId(`portfolio/${category.name.toLowerCase()}`, picture.id)
+              this.checkMissingFilesForImageId(portfolioFolder(category.name), picture.id)
             )
           );
           Promise.all(promises).then(() => resolve());
@@ -171,7 +177,7 @@ export class AdminMaintenanceComponent {
       this.#adminPageService.readPageData<OverMijPage>('overMij')
         .pipe(untilDestroyed(this))
         .subscribe(page => {
-          this.checkMissingFilesForImageId('overMij', page.imageId).then(() => resolve());
+          this.checkMissingFilesForImageId(OVER_MIJ_FOLDER, page.imageId).then(() => resolve());
         });
     });
   }
@@ -182,7 +188,7 @@ export class AdminMaintenanceComponent {
         .pipe(untilDestroyed(this))
         .subscribe(page => {
           const promises = page.diensten.map(dienst =>
-            this.checkMissingFilesForImageId('diensten', dienst.imageId)
+            this.checkMissingFilesForImageId(DIENSTEN_FOLDER, dienst.imageId)
           );
           Promise.all(promises).then(() => resolve());
         });
@@ -204,7 +210,7 @@ export class AdminMaintenanceComponent {
   }
 
   private getMissingResizedFiles(imageId: string, availableFiles: string[]): string[] {
-    return RESOLUTIONS
+    return IMAGE_SIZES
       .map(resolution => `${imageId}_${resolution}.avif`)
       .filter(resizedFile => !availableFiles.includes(resizedFile));
   }

@@ -5,11 +5,11 @@
       <p class="newlines-as-br">{{ pageData.description }}</p>
       <div class="image-container">
         <app-optimized-image
-          [src]="generateUrlBig(pageData.imageId)"
-          [srcset]="generateSrcset(pageData.imageId)"
+          [src]="imageUrl(pageData.imageId, '1920x1920')"
+          [srcset]="srcset(pageData.imageId)"
           sizes="(min-width: 1024px) 400px, 300px"
-          [generateAlternativeUrlFn]="generateAlternativeUrl(pageData.imageId)"
-          [placeholderSrc]="generateUrlSmall(pageData.imageId)"
+          [generateAlternativeUrlFn]="fallback(pageData.imageId)"
+          [placeholderSrc]="imageUrl(pageData.imageId, '150x150')"
           alt="Charlotte Mangelschots met haar camera"
           [objectFit]="'cover'"
         ></app-optimized-image>
