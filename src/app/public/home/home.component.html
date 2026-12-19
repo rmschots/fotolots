@@ -1,17 +1,30 @@
-<div class="background-full-screen">
-  <div class="website-title"><img src="/assets/fotolots-logo-1.svg" alt="logo"></div>
-</div>
+<section class="hero">
+  <img class="hero-image" src="/assets/home-background.avif" alt="" fetchpriority="high">
+  <h1 class="website-title">
+    <img src="/assets/fotolots-logo-1.svg" alt="Fotolots – Charlotte Mangelschots">
+  </h1>
+  <button class="scroll-hint" type="button" aria-label="Naar de diensten" (click)="scrollToDiensten()">
+    <mat-icon>expand_more</mat-icon>
+  </button>
+</section>
 
-<section #dienstenSection id="diensten-section">
+<section #dienstenSection id="diensten-section" aria-label="Diensten">
   @if (pageData$ | async; as pageData) {
-    <div class="diensten-list">
-      @for (dienst of pageData.diensten; track dienst.category) {
-        <div class="dienst-image">
-          <a routerLink="/diensten">
-            <img [src]="generateUrlBig(dienst.imageId)" [alt]="dienst.category">
+    <ul class="diensten-list">
+      @for (dienst of pageData.diensten; track dienst.name) {
+        <li>
+          <a class="dienst-tile" routerLink="/diensten" [fragment]="anchor(dienst.name)">
+            <app-optimized-image
+              [src]="generateUrlMedium(dienst.imageId)"
+              [generateAlternativeUrlFn]="generateAlternativeUrl(dienst.imageId)"
+              [placeholderSrc]="generateUrlSmall(dienst.imageId)"
+              alt=""
+              [objectFit]="'cover'"
+            ></app-optimized-image>
+            <span class="dienst-name">{{ dienst.name }}</span>
           </a>
-        </div>
+        </li>
       }
-    </div>
+    </ul>
   }
 </section>

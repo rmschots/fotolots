@@ -16,8 +16,8 @@
             <mat-icon>menu</mat-icon>
           </button>
         </div>
-        <a class="toolbar-logo" routerLink="/">
-          <img class="toolbar-logo" src="/assets/fotolots-logo-1.svg" alt="navbar-logo">
+        <a class="toolbar-logo" routerLink="/" routerLinkActive="on-home" [routerLinkActiveOptions]="{exact: true}">
+          <img class="toolbar-logo" src="/assets/fotolots-logo-1.svg" alt="Fotolots, naar de homepagina">
         </a>
         <div class="mobile-toolbar-right"></div>
       </mat-toolbar>
@@ -29,8 +29,8 @@
   </mat-drawer-container>
 } @else {
   <mat-toolbar class="desktop-toolbar">
-    <a class="toolbar-logo" routerLink="/">
-      <img class="toolbar-logo" src="/assets/fotolots-logo-1.svg" alt="navbar-logo">
+    <a class="toolbar-logo" routerLink="/" routerLinkActive="on-home" [routerLinkActiveOptions]="{exact: true}">
+      <img class="toolbar-logo" src="/assets/fotolots-logo-1.svg" alt="Fotolots, naar de homepagina">
     </a>
 
     <a mat-button routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{exact:true}">

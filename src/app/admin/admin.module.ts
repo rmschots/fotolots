@@ -11,7 +11,6 @@ import { MatInputModule } from '@angular/material/input';
 import { AdminOverMijComponent } from './admin-over-mij/admin-over-mij.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
-import { AdminHomeComponent } from './admin-home/admin-home.component';
 import { AdminPortfolioComponent } from './admin-portfolio/admin-portfolio.component';
 import { AdminDienstenComponent } from './admin-diensten/admin-diensten.component';
 import { AdminContactComponent } from './admin-contact/admin-contact.component';
@@ -33,7 +32,6 @@ import { getStorage, provideStorage } from '@angular/fire/storage';
   declarations: [
     AdminComponent,
     AdminOverMijComponent,
-    AdminHomeComponent,
     AdminPortfolioComponent,
     AdminDienstenComponent,
     AdminContactComponent,

@@ -15,6 +15,7 @@
 
 .service-category {
   margin-bottom: 40px;
+  scroll-margin-top: calc(var(--toolbar-height) + 16px);
   overflow: hidden; /* This will ensure the image doesn't overflow the rounded corners */
 }
 

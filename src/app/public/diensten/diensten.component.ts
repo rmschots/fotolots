@@ -1,6 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, inject, Injector } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { tap } from 'rxjs';
 import { PageService } from '../services/page.service';
 import { DienstenPage } from '../../shared/page';
+import {
+  dienstAnchor,
+  dienstImageFallback,
+  dienstImageUrlBig,
+  dienstImageUrlSmall
+} from '../shared/dienst-image';
 
 @Component({
   selector: 'app-diensten',
@@ -11,28 +19,24 @@ import { DienstenPage } from '../../shared/page';
 })
 export class DienstenComponent {
   #pageService: PageService = inject(PageService);
-  pageData$ = this.#pageService.readPageData<DienstenPage>('diensten');
+  #route = inject(ActivatedRoute);
+  #injector = inject(Injector);
+  #scrolledToFragment = false;
 
-  generateUrlSmall(imageId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/diensten%2Fresized%2F${imageId}_150x150.avif?alt=media`;
-  }
+  // the services are only on the page once the data is there, so the router can't scroll to /diensten#familie itself
+  pageData$ = this.#pageService.readPageData<DienstenPage>('diensten').pipe(
+    tap(() => afterNextRender(() => this.#scrollToFragment(), {injector: this.#injector}))
+  );
 
-  generateUrlMedium(imageId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/diensten%2Fresized%2F${imageId}_600x900.avif?alt=media`;
-  }
+  generateUrlSmall = dienstImageUrlSmall;
+  generateUrlBig = dienstImageUrlBig;
+  generateAlternativeUrl = dienstImageFallback;
+  anchor = dienstAnchor;
 
-  generateUrlBig(imageId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/diensten%2Fresized%2F${imageId}_1920x1920.avif?alt=media`;
-  }
-
-  generateAlternativeUrl(imageId: string): (currentUrl: string) => string {
-    return (currentUrl: string) => {
-      if (currentUrl === this.generateUrlBig(imageId)) {
-        return this.generateUrlMedium(imageId);
-      } else if (currentUrl === this.generateUrlMedium(imageId)) {
-        return this.generateUrlSmall(imageId);
-      }
-      return '/assets/processing.png';
-    };
+  #scrollToFragment() {
+    const fragment = this.#route.snapshot.fragment;
+    if (this.#scrolledToFragment || !fragment) return;
+    this.#scrolledToFragment = true;
+    document.getElementById(fragment)?.scrollIntoView();
   }
 }

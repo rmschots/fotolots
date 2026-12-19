@@ -41,6 +41,11 @@ mat-drawer-container {
   height: 100%;
 }
 
+// the home page shows the logo large in its hero; visibility keeps the menu where it is on the other pages
+a.toolbar-logo.on-home {
+  visibility: hidden;
+}
+
 // keeps the footer at the bottom of the window on short pages
 .content {
   min-height: calc(100dvh - var(--toolbar-height));

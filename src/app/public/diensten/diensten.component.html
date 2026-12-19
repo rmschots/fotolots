@@ -2,7 +2,7 @@
   <h1 class="mat-display-2">Diensten</h1>
   @if (pageData$ | async; as pageData) {
     @for (category of pageData.diensten; track category.name; let odd = $odd) {
-      <section class="service-category">
+      <section class="service-category" [id]="anchor(category.name)">
         <div class="card-content" [ngClass]="{'odd': odd}">
           <div class="text-content">
             <h3>{{ category.name }}</h3>

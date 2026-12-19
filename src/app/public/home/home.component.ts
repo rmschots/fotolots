@@ -1,6 +1,12 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { PageService } from '../services/page.service';
-import { HomePage } from '../../shared/page';
+import { DienstenPage } from '../../shared/page';
+import {
+  dienstAnchor,
+  dienstImageFallback,
+  dienstImageUrlMedium,
+  dienstImageUrlSmall
+} from '../shared/dienst-image';
 
 @Component({
   selector: 'app-home',
@@ -10,15 +16,17 @@ import { HomePage } from '../../shared/page';
   standalone: false
 })
 export class HomeComponent {
-  @ViewChild('dienstenSection') dienstenSection!: ElementRef;
+  @ViewChild('dienstenSection') dienstenSection!: ElementRef<HTMLElement>;
   readonly #pageService: PageService = inject(PageService);
-  pageData$ = this.#pageService.readPageData<HomePage>('home');
+  // the tiles are the services of the Diensten page, with their photos
+  pageData$ = this.#pageService.readPageData<DienstenPage>('diensten');
 
-  generateUrlMedium(imageId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/home%2Fdiensten%2Fresized%2F${imageId}_600x900.avif?alt=media`;
-  }
+  generateUrlSmall = dienstImageUrlSmall;
+  generateUrlMedium = dienstImageUrlMedium;
+  generateAlternativeUrl = dienstImageFallback;
+  anchor = dienstAnchor;
 
-  generateUrlBig(imageId: string) {
-    return `https://firebasestorage.googleapis.com/v0/b/fotolots.appspot.com/o/home%2Fdiensten%2Fresized%2F${imageId}_1920x1920.avif?alt=media`;
+  scrollToDiensten() {
+    this.dienstenSection.nativeElement.scrollIntoView({behavior: 'smooth'});
   }
 }
