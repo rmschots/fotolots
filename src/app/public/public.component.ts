@@ -23,7 +23,7 @@ export class PublicComponent implements OnInit {
     this.screenWidth.set(window.innerWidth);
   }
 
-  @HostListener('window:resize', ['$event'])
+  @HostListener('window:resize')
   onWindowResize() {
     this.screenWidth.set(window.innerWidth);
   }

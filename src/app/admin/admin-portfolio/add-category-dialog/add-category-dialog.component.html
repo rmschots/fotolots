@@ -2,7 +2,9 @@
 <mat-dialog-content>
   <mat-form-field>
     <input matInput [formControl]="categoryNameControl" placeholder="Category Name">
-    <mat-error *ngIf="categoryNameControl.hasError('required')">Category name is required</mat-error>
+    @if (categoryNameControl.hasError('required')) {
+      <mat-error>Category name is required</mat-error>
+    }
   </mat-form-field>
 </mat-dialog-content>
 <mat-dialog-actions>

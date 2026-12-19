@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { FormControl } from '@angular/forms';
 
@@ -6,6 +6,7 @@ import { FormControl } from '@angular/forms';
   selector: 'app-add-category-dialog',
   templateUrl: './add-category-dialog.component.html',
   styleUrl: './add-category-dialog.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AddCategoryDialogComponent {

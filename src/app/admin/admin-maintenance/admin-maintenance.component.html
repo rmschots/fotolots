@@ -6,24 +6,32 @@
   <p>{{ statusMessage() }}</p>
 
   <!-- Spinner while checking files -->
-  <mat-spinner *ngIf="isCheckingFiles()"></mat-spinner>
+  @if (isCheckingFiles()) {
+    <mat-spinner></mat-spinner>
+  }
 
   <!-- Display missing files if any -->
-  <div *ngIf="missingFiles().length > 0; else noMissingFiles">
-    <h3>Missing Files</h3>
-    <ul>
-      <li *ngFor="let file of missingFiles()">
-        <strong>{{ file.path }}/{{ file.imageId }}</strong>
-        <ul>
-          <li *ngFor="let missing of file.files">{{ missing }}</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-
-  <ng-template #noMissingFiles>
-    <p *ngIf="!isCheckingFiles()">No missing files found.</p>
-  </ng-template>
+  @if (missingFiles().length > 0) {
+    <div>
+      <h3>Missing Files</h3>
+      <ul>
+        @for (file of missingFiles(); track file) {
+          <li>
+            <strong>{{ file.path }}/{{ file.imageId }}</strong>
+            <ul>
+              @for (missing of file.files; track missing) {
+                <li>{{ missing }}</li>
+              }
+            </ul>
+          </li>
+        }
+      </ul>
+    </div>
+  } @else {
+    @if (!isCheckingFiles()) {
+      <p>No missing files found.</p>
+    }
+  }
 
   <hr>
 
@@ -34,22 +42,29 @@
   <p>{{ deleteStatusMessage() }}</p>
 
   <!-- Spinner while deleting files -->
-  <mat-spinner *ngIf="isDeletingFiles()"></mat-spinner>
+  @if (isDeletingFiles()) {
+    <mat-spinner></mat-spinner>
+  }
 
   <!-- Display deleted files if any -->
-  <div *ngIf="deletedFiles().length > 0; else noDeletedFiles">
-    <h3>Deleted Floating Files</h3>
-    <ul>
-      <li *ngFor="let file of deletedFiles()">
-        <strong>{{ file.path }}</strong>
-        <ul>
-          <li>{{ file.fileName }}</li>
-        </ul>
-      </li>
-    </ul>
-  </div>
+  @if (deletedFiles().length > 0) {
+    <div>
+      <h3>Deleted Floating Files</h3>
+      <ul>
+        @for (file of deletedFiles(); track file) {
+          <li>
+            <strong>{{ file.path }}</strong>
+            <ul>
+              <li>{{ file.fileName }}</li>
+            </ul>
+          </li>
+        }
+      </ul>
+    </div>
+  } @else {
+    @if (!isDeletingFiles()) {
+      <p>No floating files found for deletion.</p>
+    }
+  }
 
-  <ng-template #noDeletedFiles>
-    <p *ngIf="!isDeletingFiles()">No floating files found for deletion.</p>
-  </ng-template>
 </div>

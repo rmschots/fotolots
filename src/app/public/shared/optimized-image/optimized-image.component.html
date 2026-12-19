@@ -6,7 +6,7 @@
     [class.hidden]="placeholderHidden()"
     (load)="onPlaceHolderLoad()"
     [ngStyle]="{'object-fit': objectFit()}"
-  />
+    />
   <img
     [attr.data-src]="src()"
     [alt]="alt()"
@@ -15,9 +15,11 @@
     (load)="onImageLoad()"
     (error)="onImageError($event)"
     [ngStyle]="{'object-fit': objectFit()}"
-  />
-  <div *ngIf="!placeHolderLoaded()" class="placeholder-placeholder">
-    <mat-icon>image</mat-icon>
-    <p>Loading...</p>
-  </div>
+    />
+  @if (!placeHolderLoaded()) {
+    <div class="placeholder-placeholder">
+      <mat-icon>image</mat-icon>
+      <p>Loading...</p>
+    </div>
+  }
 </div>
