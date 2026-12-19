@@ -1,0 +1,56 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Don't pick up a release until it has been out for a week (security updates skip this)
+    cooldown:
+      default-days: 7
+    groups:
+      # Angular packages must stay on the same version
+      angular:
+        patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+        exclude-patterns:
+          - '@angular/fire'
+      firebase:
+        patterns:
+          - 'firebase'
+          - '@angular/fire'
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Angular majors need `ng update` to run their code migrations
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@angular-devkit/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'firebase'
+        update-types: ['version-update:semver-major']
+      # Angular pins these to a specific minor range; bump them together with Angular
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'zone.js'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # lightgallery 3 drops the lightgallery/angular wrapper used by the portfolio page
+      - dependency-name: 'lightgallery'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - '*'
