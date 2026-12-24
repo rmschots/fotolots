@@ -1,7 +1,8 @@
 // Custom Theming for Angular Material
 // For more information: https://material.angular.io/guide/theming
 @use '@angular/material' as mat;
-// warm neutral palettes generated from #5c5348 with `ng generate @angular/material:theme-color`
+// palettes generated from the brand colors below (terracotta, sand, sage) with
+// `ng generate @angular/material:theme-color`
 @use './theme-colors';
 
 // Include the common styles for Angular Material. We include this here so that you only
@@ -18,8 +19,8 @@ $fotolots-theme: mat.define-theme((
     tertiary: theme-colors.$tertiary-palette,
   ),
   typography: (
-    plain-family: 'Nunito',
-    brand-family: 'Montserrat',
+    plain-family: 'Poppins',
+    brand-family: 'Lora',
     regular-weight: 400,
     medium-weight: 500,
     bold-weight: 700,
@@ -42,12 +43,45 @@ $fotolots-theme: mat.define-theme((
 
 /* You can add global styles to this file, and also import other style files */
 
-html, body {
+// The look of the printed flyers and the gift voucher: Lora for headings, Poppins for text and Montserrat capitals for
+// small labels, on a blush background with terracotta, sage and sand.
+:root {
+  --blush: #fef8f6;
+  --sand: #d7c4a8;
+  --sage: #a4afa7;
+  // for large text only: its contrast on blush is 3.1:1, enough from 24px (or 19px bold)
+  --terracotta: #ae866e;
+  // the same hue for smaller text, icons and focus rings (5.1:1)
+  --terracotta-dark: #8a6249;
+  --ink: #443d39;
+  --text: #5c534e;
+  --hairline: #cfc8c2;
+  // the boxes that stand in for photos and text while they load
+  --placeholder: #f1e8e1;
+
+  --serif: Lora, Georgia, serif;
+  --caps: Montserrat, sans-serif;
+
+  @include mat.toolbar-overrides((
+    container-background-color: var(--blush),
+    container-text-color: var(--ink),
+  ));
+  @include mat.tabs-overrides((
+    active-label-text-color: var(--terracotta-dark),
+    active-hover-label-text-color: var(--terracotta-dark),
+    active-focus-label-text-color: var(--terracotta-dark),
+    inactive-label-text-color: var(--text),
+    active-indicator-color: var(--terracotta),
+    active-hover-indicator-color: var(--terracotta),
+    active-focus-indicator-color: var(--terracotta),
+    divider-color: var(--hairline),
+  ));
 }
 
 body {
   margin: 0;
-  background-color: #fff;
+  background-color: var(--blush);
+  color: var(--text);
   --toolbar-height: var(--mat-toolbar-standard-height);
 }
 @media (max-width: 599px) {
@@ -58,6 +92,68 @@ body {
 
 .mat-mdc-tab-body-wrapper {
   flex-grow: 1;
+}
+
+// The title of a page, as on the "Geboekt, wat nu?" flyer: a sage bar, the title and a line across the page
+.page-header {
+  position: relative;
+  border-bottom: 1px solid var(--sage);
+
+  &::before {
+    content: '';
+    display: block;
+    height: 28px;
+    // starts where the title does and stops just before the edge of the page
+    margin: 0 4% 0 max(16px, 50% - 584px);
+    background-color: var(--sage);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: max(16px, 50% - 584px);
+    bottom: 16px;
+    width: 235px;
+    height: 88px;
+    background: url('/assets/branch.svg') no-repeat right / contain;
+  }
+
+  h1 {
+    box-sizing: border-box;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 16px 32px;
+    color: var(--terracotta);
+    font: 400 clamp(40px, 6vw, 64px)/1.15 var(--serif);
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .page-header {
+    &::before {
+      height: 16px;
+    }
+
+    &::after {
+      width: 128px;
+      height: 48px;
+    }
+
+    h1 {
+      padding-top: 28px;
+      padding-bottom: 24px;
+    }
+  }
+}
+
+// small spaced capitals, like "LOCATIE" and "SNEAK PEEK" on the flyers; the class is doubled to win from the
+// .mat-typography heading styles
+.caps-label.caps-label {
+  color: var(--ink);
+  font: 700 14px/20px var(--caps);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .newlines-as-br {

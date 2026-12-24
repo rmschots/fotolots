@@ -1,67 +1,65 @@
 :host {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: block;
 }
 
 .over-mij-page {
+  box-sizing: border-box;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding: 40px 16px 64px;
 }
 
 section {
-  padding: 32px;
-  width: calc(100% - 64px);
-  max-width: 1200px;
-
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
-
-  gap: 16px;
+  gap: 32px;
 }
 
+// the arch from the "Kom zoals je bent" flyer
 .image-container {
-  order: 1;
+  width: 100%;
+  max-width: 340px;
 
-  & > * {
-    height: 100%;
-    width: 100%;
-    max-height: 300px;
-    max-width: 300px;
+  app-optimized-image {
+    aspect-ratio: 7 / 10;
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+  }
+}
+
+.introduction {
+  // about 65 characters per line, which reads more easily than the full width
+  max-width: 65ch;
+
+  // "Hallo! Ik ben Charlotte."
+  &::first-line {
+    color: var(--terracotta);
+    font: italic 700 26px/40px var(--serif);
+    letter-spacing: 0;
   }
 }
 
 @media (min-width: 1024px) {
   section {
     flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
   }
-  .text-content {
+
+  .introduction {
     flex: 1;
-    order: 1;
   }
 
   .image-container {
-    flex: 0 0 400px;
-    order: 2;
-
-    & > * {
-      max-height: unset;
-      max-width: unset;
-    }
+    flex: 0 0 440px;
+    max-width: none;
+    padding-left: 48px;
+    border-left: 1px solid var(--hairline);
   }
 }
 
-// about 65 characters per line, which reads more easily than the full width
-p {
-  max-width: 65ch;
-}
-
 .page-placeholder {
-  width: 100%;
   max-width: 65ch;
 }

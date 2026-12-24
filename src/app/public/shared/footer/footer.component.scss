@@ -3,13 +3,13 @@
 }
 
 footer {
-  background-color: #f4f1ec;
-  color: #333;
-  padding: 40px 32px;
+  background-color: var(--sand);
+  color: var(--ink);
+  padding: 40px 16px;
 }
 
 .footer-content {
-  max-width: 1200px;
+  max-width: 1168px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -22,9 +22,7 @@ footer {
   flex-direction: column;
 
   .brand-name {
-    font-family: Montserrat, sans-serif;
-    font-size: 20px;
-    font-weight: 500;
+    font: italic 700 22px/32px var(--serif);
   }
 }
 
@@ -60,5 +58,4 @@ footer {
   flex-direction: column;
   gap: 8px;
   font-size: 13px;
-  color: #666;
 }

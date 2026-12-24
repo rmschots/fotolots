@@ -1,5 +1,5 @@
+<header class="page-header"><h1>Diensten</h1></header>
 <div class="photography-services">
-  <h1 class="mat-display-2">Diensten</h1>
   @if (pageData$ | async; as pageData) {
     @for (category of pageData.diensten; track category.name; let odd = $odd) {
       <section class="service-category" [id]="anchor(category.name)">
@@ -8,15 +8,15 @@
             <h2 class="service-name">{{ category.name }}</h2>
             <section>
               <p>{{ category.description }}</p>
-              <h3 class="inclusions-title">Wat is inclusief?</h3>
-              <mat-list>
+              <h3 class="caps-label inclusions-title">Wat is inclusief?</h3>
+              <ul class="inclusions">
                 @for (inclusion of category.inclusions; track inclusion) {
-                  <mat-list-item>
-                    <mat-icon matListItemIcon>check</mat-icon>
-                    <span matListItemTitle>{{ inclusion }}</span>
-                  </mat-list-item>
+                  <li>
+                    <mat-icon aria-hidden="true">check</mat-icon>
+                    {{ inclusion }}
+                  </li>
                 }
-              </mat-list>
+              </ul>
             </section>
             <div class="call-to-action">
               @if (category.price) {

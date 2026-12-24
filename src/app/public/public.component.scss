@@ -2,9 +2,15 @@
   display: block;
 }
 
-a.is-active {
-  // a darker shade of the footer's beige
-  background-color: #ebe4da;
+// a terracotta line under the current page
+.nav-links a.is-active {
+  color: var(--terracotta-dark);
+  background: linear-gradient(var(--terracotta), var(--terracotta)) no-repeat center bottom 4px / calc(100% - 24px) 2px;
+}
+
+// the menu on narrow screens
+a.mat-mdc-menu-item.is-active {
+  background-color: color-mix(in srgb, var(--sage) 30%, transparent);
 }
 
 .toolbar {
@@ -21,7 +27,8 @@ a.is-active {
 
   // the same lettering as the service names on the home page
   a.mat-mdc-button {
-    font: 500 15px/20px Montserrat, sans-serif;
+    color: var(--ink);
+    font: 600 14px/20px var(--caps);
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }

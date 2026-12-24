@@ -37,8 +37,8 @@ img {
 }
 
 .placeholder-placeholder {
-  // a plain box in the footer's beige until the blurred preview arrives
+  // a plain box until the blurred preview arrives
   position: absolute;
   inset: 0;
-  background-color: #f4f1ec;
+  background-color: var(--placeholder);
 }

@@ -1,3 +1,4 @@
+<header class="page-header"><h1>Portfolio</h1></header>
 @if (tabs$ | async; as tabs) {
   <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center" [preserveContent]="true">
     @for (tab of tabs; track tab.label) {
@@ -8,7 +9,7 @@
               @if (tab.shoots.length > 1) {
                 <h2 class="shoot-title">{{ shoot.title }}</h2>
               }
-              <masonry-layout [attr.cols]="columns()" gap="8">
+              <masonry-layout [attr.cols]="columns()" gap="12">
                 @for (picture of shoot.category.pictures; track picture.id; let index = $index) {
                   <a class="item" [href]="imageUrl(shoot.category.name, picture.id, '5000x5000')"
                      [attr.data-srcset]="lightboxSrcset(shoot.category.name, picture)" data-sizes="100vw">

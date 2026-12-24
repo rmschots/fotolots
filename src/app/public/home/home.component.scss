@@ -4,64 +4,91 @@
   align-items: center;
 }
 
+// the front of the gift voucher (blush with a sage edge on the right and at the bottom) with the arched photo of the flyer
 .hero {
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   // svh rather than dvh: the hero keeps its height while the iOS address bar collapses
   height: calc(100svh - var(--toolbar-height));
-  min-height: 360px;
+  min-height: 560px;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 32px max(48px, 50% - 584px) 0;
+  border: solid var(--sage);
+  border-width: 0 14px 14px 0;
+  background: url('/assets/branch.svg') no-repeat 24px 16px / auto 110px;
 }
 
-// an <img> rather than a fixed background: iOS ignores background-attachment: fixed, and object-position keeps
-// the children on the hay bale in the frame when a portrait screen crops the photo
-.hero-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 46% 64%;
+.hero-text {
+  // the logo has a margin of its own around the drawing; this lines the text up with the drawing
+  --logo-margin: clamp(6px, 1vw, 10px);
 }
 
 .website-title {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  // leaves room for the scroll hint on the right
-  width: calc(100% - 104px);
-  max-width: 500px;
+  max-width: 460px;
   margin: 0;
 
   img {
     display: block;
     width: 100%;
+    // cuts the empty space above and below the logo
+    aspect-ratio: 375 / 124;
+    object-fit: cover;
   }
 }
 
+.tagline {
+  margin: 24px 0 32px var(--logo-margin);
+  color: var(--terracotta);
+  font: italic 700 clamp(34px, 4.4vw, 60px)/1.15 var(--serif);
+  letter-spacing: 0;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-left: var(--logo-margin);
+}
+
+// object-position keeps the children on the hay bale in the arch
+.hero-image {
+  justify-self: end;
+  align-self: end;
+  width: 100%;
+  max-width: 540px;
+  height: 100%;
+  min-height: 0;
+  border-radius: 999px 999px 0 0;
+  object-fit: cover;
+  object-position: 46% 64%;
+}
+
 .scroll-hint {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.7);
-  color: #000;
+  background-color: var(--sand);
+  color: var(--ink);
   cursor: pointer;
   animation: bounce 2s infinite;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: color-mix(in srgb, var(--sand) 85%, var(--ink));
   }
 
   &:focus-visible {
-    outline: 2px solid #000;
+    outline: 2px solid var(--terracotta-dark);
     outline-offset: 2px;
   }
 
@@ -90,12 +117,53 @@
   }
 }
 
+// the photo on top, the text below it
+@media (max-width: 799px) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 16px;
+    padding: 24px 24px 40px;
+    border-right-width: 10px;
+    border-bottom-width: 10px;
+    background-size: auto 72px;
+    background-position: 8px 8px;
+  }
+
+  .hero-text {
+    order: 2;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .hero-image {
+    order: 1;
+    justify-self: center;
+    max-width: 400px;
+    height: min(52svh, 480px);
+  }
+
+  .tagline {
+    margin-top: 12px;
+    margin-bottom: 20px;
+  }
+}
+
 #diensten-section {
   width: 100%;
   max-width: 1200px;
   box-sizing: border-box;
-  padding: 32px 16px 48px;
+  padding: 48px 16px 64px;
   scroll-margin-top: var(--toolbar-height);
+
+  h2 {
+    margin: 0 0 32px;
+    color: var(--terracotta);
+    font: italic 700 36px/44px var(--serif);
+    letter-spacing: 0;
+  }
 }
 
 .diensten-list {
@@ -104,20 +172,16 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
+  gap: 24px;
 }
 
 .dienst-tile {
-  position: relative;
   display: block;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  color: #fff;
+  border-radius: 56px;
   text-decoration: none;
 
   app-optimized-image {
-    position: absolute;
-    inset: 0;
+    height: 100%;
     transition: transform 0.4s ease;
   }
 
@@ -127,39 +191,38 @@
   }
 
   &:focus-visible {
-    outline: 3px solid #000;
-    outline-offset: 2px;
+    outline: 3px solid var(--terracotta-dark);
+    outline-offset: 4px;
   }
 }
 
+.dienst-photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 56px;
+  overflow: hidden;
+}
+
 .tile-placeholder {
-  background-color: #f4f1ec;
+  background-color: var(--placeholder);
 }
 
 .dienst-name {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 40px 12px 16px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
-  font-family: Montserrat, sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  display: block;
+  padding: 16px 0 8px;
   text-align: center;
-  text-transform: uppercase;
 }
 
 // two tiles per row on phones; an odd last tile takes the whole row instead of leaving a gap
 @media (max-width: 599px) {
   .diensten-list {
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
 
     li:last-child:nth-child(odd) {
       grid-column: 1 / -1;
 
-      .dienst-tile {
+      .dienst-photo {
         aspect-ratio: 3 / 2;
       }
     }

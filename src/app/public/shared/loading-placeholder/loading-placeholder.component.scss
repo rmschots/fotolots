@@ -13,7 +13,7 @@
 .photo {
   display: block;
   border-radius: 4px;
-  background-color: #f4f1ec;
+  background-color: var(--placeholder);
 }
 
 .line {
@@ -23,6 +23,7 @@
 .photo {
   height: 300px;
   margin-top: 16px;
+  border-radius: 48px;
 }
 
 @keyframes pulse {

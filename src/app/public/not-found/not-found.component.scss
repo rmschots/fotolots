@@ -7,6 +7,12 @@ section {
   max-width: 65ch;
   padding: 64px 16px;
   text-align: center;
+
+  h1 {
+    color: var(--terracotta);
+    font: italic 700 clamp(32px, 6vw, 48px)/1.2 var(--serif);
+    letter-spacing: 0;
+  }
 }
 
 .links {

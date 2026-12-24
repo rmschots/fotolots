@@ -7,7 +7,6 @@ import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ContactComponent } from './contact/contact.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { HomeComponent } from './home/home.component';
-import { MatListModule } from '@angular/material/list';
 import { DienstenComponent } from './diensten/diensten.component';
 import { OverMijComponent } from './over-mij/over-mij.component';
 import { PageService } from './services/page.service';
@@ -40,7 +39,6 @@ import { NotFoundComponent } from './not-found/not-found.component';
     SharedModule,
     PublicRoutingModule,
     MatMenuModule,
-    MatListModule,
     MatToolbarModule,
     MatIconModule,
     MatButtonModule,
